@@ -1,0 +1,10 @@
+Gemini · Cinematic Camera · How to set up a Cinematic Camera? · Recommendations for Render Camera, layers, and binding to the player · I bound the camera to the player
+Gemini · Tilemap · How to use Tilemap to create levels? · Instructions for setting up the Tile Palette and drawing the grid · I drew the level
+Gemini · UI Layers · Why is the interface overlapped by scene objects? · Separation into BackgroundCanvas and UICanvas · I moved the background to a separate layer with Order in Layer = -1
+Gemini · Boss setup · How to make the boss shoot to the side? · Explanation of how to create a spawner · Adjusted the slider above the boss
+Gemini · Boss HP bar · How to create a health bar for the boss? · Creating a slider and configuring it on the boss prefab · Adjusted the slider above the boss
+Gemini · Interface bug · Why does the screen break when you press Play? · The impact of SafeArea and Canvas Scaler settings · Configured Scale With Screen Size (1920x1080)
+Gemini · Unnecessary assets · Should you delete unused files before building? · Explaining Unity’s auto‑optimization rules · Left the assets
+Gemini · Smoothness in the game · Why does the game on a phone seem too choppy? · Fixing FPS via Application.targetFrameRate · Added a 60‑frame‑per‑second limit in the script
+Gemini · Sliding UI · Why does the control prefab shift in the boss scene? · Checking Canvas Scaler and Prefab Overrides · Reset all prefab settings and aligned the settings on Level_3
+Gemini · Optimization · How to properly optimize the final build? · Manual settings checklist · Checked the parameters before exporting
