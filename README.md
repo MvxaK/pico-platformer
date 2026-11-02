@@ -25,6 +25,7 @@
 * `Space` — Jump
 * `LMB` — Interaction
 * `Esc` — Pause
+* `JoyStick and Buttons on screen` — On screen controls
 
 ## Project Structure
 * `Assets/Scripts/` — C# source code

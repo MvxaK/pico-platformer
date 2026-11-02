@@ -8,3 +8,4 @@ Gemini · Unnecessary assets · Should you delete unused files before building? 
 Gemini · Smoothness in the game · Why does the game on a phone seem too choppy? · Fixing FPS via Application.targetFrameRate · Added a 60‑frame‑per‑second limit in the script
 Gemini · Sliding UI · Why does the control prefab shift in the boss scene? · Checking Canvas Scaler and Prefab Overrides · Reset all prefab settings and aligned the settings on Level_3
 Gemini · Optimization · How to properly optimize the final build? · Manual settings checklist · Checked the parameters before exporting
+Gemini · Pause · How to stop time in pause menu? · Add Time.timeScale = paused ? 0f : 1f · Writed proper conditions and time working
