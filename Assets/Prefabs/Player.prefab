@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 633452727150572345}
   - component: {fileID: 5326637643107713009}
   - component: {fileID: 3420182425306694951}
+  - component: {fileID: 2631221218360658933}
+  - component: {fileID: 5865962956227844564}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -198,7 +200,11 @@ MonoBehaviour:
   speed: 5
   jumpForce: 7
   coinsCollected: 0
+  cooldown: 0.3
+  coinText: {fileID: 0}
   coinSound: {fileID: 8300000, guid: 2398d330ba54919439f11b0c04293185, type: 3}
+  shootSound: {fileID: 0}
+  jumpSound: {fileID: 0}
 --- !u!114 &5326637643107713009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -326,3 +332,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2631221218360658933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7814716124852008386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e9de4cdec94b04597483b8c8602c5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  invincible: 0
+  hearts:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  hp: 3
+  maxHp: 3
+  hurtClip: {fileID: 8300000, guid: 4a8264a389ea4a649922dae060f2fbde, type: 3}
+  healClip: {fileID: 8300000, guid: 96f7f25bee5476a45b9db22d06c1695e, type: 3}
+--- !u!114 &5865962956227844564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7814716124852008386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c0ec9831abadb944951974247504b47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shooter
+  bulletPrefab: {fileID: 1883170186105890169, guid: 3c632385d6ed4784daa8e67d50b958d7, type: 3}
