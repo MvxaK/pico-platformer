@@ -14,6 +14,9 @@ public class ShooterEnemy : MonoBehaviour
     [SerializeField] private float safeDistance = 3f;
     [SerializeField] private float retreatSpeed = 2.5f;
     [SerializeField] private LayerMask groundMask;
+    [SerializeField] private AudioClip windUpSound;
+    [SerializeField] private AudioClip attackSound;
+    private AudioSource audioSource;
 
     private Transform player;
     private SpriteRenderer sr;
@@ -22,6 +25,7 @@ public class ShooterEnemy : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
         sr = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -47,8 +51,10 @@ public class ShooterEnemy : MonoBehaviour
     private IEnumerator ShootSequence()
     {
         currentState = State.Aim;
-        
+
         sr.color = Color.yellow;
+        if (windUpSound != null) audioSource.PlayOneShot(windUpSound);
+
         Vector2 dirToPlayer = (player.position - transform.position).normalized;
         transform.localScale = new Vector3(Mathf.Sign(dirToPlayer.x), 1, 1);
         
@@ -56,6 +62,7 @@ public class ShooterEnemy : MonoBehaviour
         yield return new WaitForSeconds(aimTime);
 
         sr.color = Color.white;
+        if (attackSound != null) audioSource.PlayOneShot(attackSound);
         if (projectilePrefab != null)
         {
             GameObject bullet = Instantiate(projectilePrefab, transform.position, Quaternion.identity);

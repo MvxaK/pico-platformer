@@ -17,6 +17,9 @@ public class PatrollerEnemy : MonoBehaviour
     [SerializeField] private float attackRange = 1.5f;
     [SerializeField] private float windUpTime = 0.5f;
     [SerializeField] private float attackCooldown = 1.5f;
+    [SerializeField] private AudioClip windUpSound;
+    [SerializeField] private AudioClip attackSound;
+    private AudioSource audioSource;
 
     private int currentWaypointIndex = 0;
     private Transform player;
@@ -27,6 +30,7 @@ public class PatrollerEnemy : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
         sr = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -55,7 +59,7 @@ public class PatrollerEnemy : MonoBehaviour
         Transform target = waypoints[currentWaypointIndex];
         MoveTowards(target.position, patrolSpeed);
 
-        if (Vector2.Distance(transform.position, target.position) < 0.2f)
+        if (Mathf.Abs(transform.position.x - target.position.x) < 0.2f)
         {
             currentWaypointIndex = (currentWaypointIndex + 1) % waypoints.Length;
         }
@@ -63,7 +67,17 @@ public class PatrollerEnemy : MonoBehaviour
 
     private void ChaseLogic()
     {
-        MoveTowards(player.position, chaseSpeed);
+        float dirX = Mathf.Sign(player.position.x - transform.position.x);
+        
+        Vector2 groundCheckPos = new Vector2(transform.position.x + (dirX * 1f), transform.position.y);
+        RaycastHit2D groundHit = Physics2D.Raycast(groundCheckPos, Vector2.down, 2f, obstacleMask);
+        
+        RaycastHit2D wallHit = Physics2D.Raycast(transform.position, new Vector2(dirX, 0), 1f, obstacleMask);
+
+        if (groundHit.collider != null && wallHit.collider == null)
+        {
+            MoveTowards(player.position, chaseSpeed);
+        }
     }
 
     private void MoveTowards(Vector2 targetPos, float speed)
@@ -100,10 +114,12 @@ public class PatrollerEnemy : MonoBehaviour
         currentState = State.Attack;
         
         sr.color = Color.red; 
-        //audioSource.PlayOneShot(windUpSound);
+        if (windUpSound != null) audioSource.PlayOneShot(windUpSound);
         yield return new WaitForSeconds(windUpTime);
 
         sr.color = Color.white;
+        if (attackSound != null) audioSource.PlayOneShot(attackSound);
+        
         if (Vector2.Distance(transform.position, player.position) <= attackRange)
             player.GetComponent<Health>().TakeDamage(1);
         
