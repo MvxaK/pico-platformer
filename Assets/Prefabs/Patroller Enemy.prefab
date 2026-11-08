@@ -185,8 +185,8 @@ MonoBehaviour:
   attackRange: 1.5
   windUpTime: 0.5
   attackCooldown: 1.5
-  windUpSound: {fileID: 0}
-  attackSound: {fileID: 0}
+  windUpSound: {fileID: 8300000, guid: 8ed8cfc06a9dff248851f893681759d0, type: 3}
+  attackSound: {fileID: 8300000, guid: 47e355d2b38b33f4385bdd1839373495, type: 3}
 --- !u!82 &5221502531702802044
 AudioSource:
   m_ObjectHideFlags: 0

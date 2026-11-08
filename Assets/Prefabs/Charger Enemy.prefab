@@ -189,8 +189,8 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 0
-  windUpSound: {fileID: 0}
-  attackSound: {fileID: 0}
+  windUpSound: {fileID: 8300000, guid: c4d7c01307c837a42a44e3fd4fc8dad0, type: 3}
+  attackSound: {fileID: 8300000, guid: 7104d28f13b4e904bb76e867631622df, type: 3}
 --- !u!82 &7617500669887804895
 AudioSource:
   m_ObjectHideFlags: 0
