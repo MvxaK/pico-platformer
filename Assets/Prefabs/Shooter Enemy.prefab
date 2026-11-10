@@ -173,7 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShooterEnemy
   currentState: 0
   triggerRange: 8
-  aimTime: 0.6
+  aimTime: 0.5
   cooldownTime: 1.5
   projectilePrefab: {fileID: 4120201447283757111, guid: 0aa932dafe437b2488dd037b6922bd45, type: 3}
   safeDistance: 3

@@ -183,7 +183,7 @@ MonoBehaviour:
   currentState: 0
   triggerRange: 6
   windUpTime: 0.7
-  dashSpeed: 12
+  dashSpeed: 20
   dashDuration: 0.5
   stunTime: 1
   groundMask:

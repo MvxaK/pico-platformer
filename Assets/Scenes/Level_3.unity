@@ -237,6 +237,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8038656339909460840, guid: 186b6f64cd2958144876df6266b47b91, type: 3}
+      propertyPath: aimTime
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038656339909460840, guid: 186b6f64cd2958144876df6266b47b91, type: 3}
       propertyPath: triggerRange
       value: 16
       objectReference: {fileID: 0}
@@ -21157,6 +21161,10 @@ PrefabInstance:
     - target: {fileID: 7763942777363805028, guid: 0cef678ce89a87145a69465b807ea228, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8380388351543862069, guid: 0cef678ce89a87145a69465b807ea228, type: 3}
+      propertyPath: dashSpeed
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8380388351543862069, guid: 0cef678ce89a87145a69465b807ea228, type: 3}
       propertyPath: groundMask.m_Bits

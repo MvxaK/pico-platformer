@@ -9,3 +9,6 @@ Gemini · Smoothness in the game · Why does the game on a phone seem too choppy
 Gemini · Sliding UI · Why does the control prefab shift in the boss scene? · Checking Canvas Scaler and Prefab Overrides · Reset all prefab settings and aligned the settings on Level_3
 Gemini · Optimization · How to properly optimize the final build? · Manual settings checklist · Checked the parameters before exporting
 Gemini · Pause · How to stop time in pause menu? · Add Time.timeScale = paused ? 0f : 1f · Writed proper conditions and time working
+Gemini · AI Enemies · How to build different behaviors? · Show implementation of State Machine pattern (Patrol, Chase, Attack, Idle) and scenario of different states enemies · Implemented 3 enemies: Patroller, Shooter, Charger
+Gemini · AI Enemies settings · How to correctly use time in states, direction and position to player? · Showing how to manage states in different enemies with fair settings · Changed settings of the enemies and added sounds
+Gemini · AI Senses · How to stop enemies from falling and seeing through walls? · Explaining how to implement and use LayerMask and Physics2D.Raycast · Added LayerMask and Physics2D.Raycast for edge/obstacle detection
