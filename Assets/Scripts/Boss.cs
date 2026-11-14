@@ -1,26 +1,25 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
-using UnityEngine.SceneManagement;
 
 public class Boss : MonoBehaviour
 {
-    public int maxHp = 10;
-    private int currentHp;
-    public Slider hpSlider;
+    [SerializeField] private EnemyStats stats;
     public GameObject projectilePrefab;
     public Transform shootPoint;
-    public float attackCooldown = 4f;
-    private float attackTimer;
-    private SpriteRenderer sr;
     public Sprite defaultSprite;
     public Sprite attackSprite;
     public float mouthOpenTime = 0.3f;
     public float floatSpeed = 2f;
     public float floatAmplitude = 0.5f;
-    private Vector3 startPos;
     public AudioClip hitSound;
     public AudioClip shootSound;
+
+    private int currentHp;
+    private float attackTimer;
+    public Slider hpSlider;
+    private SpriteRenderer sr;
+    private Vector3 startPos;
     private AudioSource audioSource;
 
     void Start()
@@ -28,17 +27,16 @@ public class Boss : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         audioSource = GetComponent<AudioSource>();
 
-        currentHp = maxHp;
+        currentHp = stats != null ? stats.maxHealth : 10;
+        attackTimer = stats != null ? stats.cooldownTime : 4f;
+        startPos = transform.position;
 
         if (hpSlider != null)
         {
-            hpSlider.maxValue = maxHp;
+            hpSlider.maxValue = currentHp;
             hpSlider.value = currentHp;
-        }
 
-        attackTimer = attackCooldown;
-
-        startPos = transform.position;
+        } 
     }
 
     void Update()
@@ -50,22 +48,22 @@ public class Boss : MonoBehaviour
         {
             StartCoroutine(AttackRoutine());
 
-            if (currentHp < maxHp / 2)
-                attackTimer = attackCooldown / 2f;
-            else
-                attackTimer = attackCooldown;
+            float baseCooldown = stats != null ? stats.cooldownTime : 4f;
+            int maxHp = stats != null ? stats.maxHealth : 10;
+
+            attackTimer = (currentHp < maxHp / 2) ? baseCooldown / 2f : baseCooldown;
         }
     }
 
     IEnumerator AttackRoutine()
     {
         Vector3 originalScale = transform.localScale;
+        float windUp = stats != null ? stats.windUpTime : 0.25f;
 
-        audioSource.PlayOneShot(shootSound);
-
+        if (shootSound != null) audioSource.PlayOneShot(shootSound);
         transform.localScale = originalScale * 1.15f;
 
-        yield return new WaitForSeconds(0.25f);
+        yield return new WaitForSeconds(windUp);
 
         sr.sprite = attackSprite;
         SpawnSpreadProjectiles();
@@ -78,20 +76,29 @@ public class Boss : MonoBehaviour
 
     void SpawnSpreadProjectiles()
     {
-        GameObject p1 = Instantiate(projectilePrefab, shootPoint.position, Quaternion.identity);
-        p1.GetComponent<Projectile>().direction = Vector2.left;
+        Vector2[] dirs = new Vector2[]
+        {
+            Vector2.left,
+            new Vector2(-1f, 0.35f).normalized,
+            new Vector2(-1f, 0.15f).normalized,
+            new Vector2(-1f, -0.15f).normalized,
+            new Vector2(-1f, -0.35f).normalized
+        };
 
-        GameObject p2 = Instantiate(projectilePrefab, shootPoint.position, Quaternion.identity);
-        p2.GetComponent<Projectile>().direction = new Vector2(-1f, 0.35f).normalized;
+        float projSpeed = stats != null ? stats.projectileSpeed : 5f;
+        int projDamage = stats != null ? stats.damage : 1;
 
-        GameObject p3 = Instantiate(projectilePrefab, shootPoint.position, Quaternion.identity);
-        p3.GetComponent<Projectile>().direction = new Vector2(-1f, 0.15f).normalized;
-
-        GameObject p4 = Instantiate(projectilePrefab, shootPoint.position, Quaternion.identity);
-        p4.GetComponent<Projectile>().direction = new Vector2(-1f, -0.15f).normalized;
-
-        GameObject p5 = Instantiate(projectilePrefab, shootPoint.position, Quaternion.identity);
-        p5.GetComponent<Projectile>().direction = new Vector2(-1f, -0.35f).normalized;
+        foreach (Vector2 dir in dirs)
+        {
+            GameObject p = Instantiate(projectilePrefab, shootPoint.position, Quaternion.identity);
+            BossProjectile projScript = p.GetComponent<BossProjectile>();
+            if (projScript != null)
+            {
+                projScript.direction = dir;
+                projScript.speed = projSpeed;
+                projScript.damage = projDamage;
+            }
+        }
     }
 
     IEnumerator FlashRoutine()
@@ -108,13 +115,20 @@ public class Boss : MonoBehaviour
     public void TakeDamage()
     {
         currentHp--;
-        audioSource.PlayOneShot(hitSound);
+        if (hitSound != null) audioSource.PlayOneShot(hitSound);
 
         UpdateUI();
 
         if (currentHp <= 0)
         {
-            SceneManager.LoadScene("Win");
+            if (hpSlider != null)
+                hpSlider.gameObject.SetActive(false);
+
+            LevelLoader loader = FindFirstObjectByType<LevelLoader>();
+            if (loader != null)
+                loader.CompleteCurrentLevel();
+
+            Destroy(gameObject);
         }
         else
         {

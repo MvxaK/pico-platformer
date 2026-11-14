@@ -5,11 +5,12 @@ using UnityEngine.UI;
 
 public class Health : MonoBehaviour
 {
+    [SerializeField] private PlayerStats stats;
+
     public bool invincible;
     private Renderer[] objRenderers;
     public Image[] hearts;
-    public int hp = 3;
-    public int maxHp = 3;
+    public int hp;
 
     public AudioClip hurtClip;
     public AudioClip healClip;
@@ -17,6 +18,7 @@ public class Health : MonoBehaviour
 
     void Start()
     {
+        hp = stats.maxHealth;
         objRenderers = GetComponentsInChildren<Renderer>();
         src = GetComponent<AudioSource>();
         UpdateHealthUI();
@@ -34,14 +36,14 @@ public class Health : MonoBehaviour
     {
         invincible = true;
 
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < stats.invincibilityFlashes; i++)
         {
             foreach (Renderer r in objRenderers)
             {
                 if (r != null)
                     r.enabled = !r.enabled;
             }
-            yield return new WaitForSeconds(0.15f);
+            yield return new WaitForSeconds(stats.invincibilityStepDelay);
         }
 
         foreach (Renderer r in objRenderers)
@@ -57,11 +59,11 @@ public class Health : MonoBehaviour
         if (healClip != null && src != null)
             src.PlayOneShot(healClip);
 
-        if (hp >= maxHp) return;
+        if (hp >= stats.maxHealth) return;
 
         hp += amount;
-        if (hp > maxHp)
-            hp = maxHp;
+        if (hp > stats.maxHealth)
+            hp = stats.maxHealth;
 
         UpdateHealthUI();
     }

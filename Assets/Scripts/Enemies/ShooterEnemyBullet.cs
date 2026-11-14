@@ -2,6 +2,12 @@ using UnityEngine;
 
 public class ShooterEnemyBullet : MonoBehaviour
 {
+    private int damage = 1;
+    public void SetDamage(int dmg)
+    {
+        damage = dmg;
+    }
+
     void Start()
     {
         Destroy(gameObject, 3f);
@@ -13,15 +19,12 @@ public class ShooterEnemyBullet : MonoBehaviour
         {
             Health playerHealth = other.GetComponent<Health>();
             if (playerHealth != null)
-            {
-                playerHealth.TakeDamage(1);
-            }
+                playerHealth.TakeDamage(damage);
+            
             Destroy(gameObject);
         }
         
         if (other.CompareTag("Ground"))
-        {
             Destroy(gameObject);
-        }
     }
 }

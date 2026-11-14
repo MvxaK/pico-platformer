@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a26776037c2d46c4185b71ee3bb4a51a, type: 3}
+  m_Name: ChargerStats
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
+  maxHealth: 3
+  damage: 2
+  visionRange: 8
+  windUpTime: 0.7
+  cooldownTime: 1
+  patrolOrRetreatSpeed: 0
+  chaseSpeed: 0
+  dashSpeed: 15
+  visionAngle: 0
+  attackOrSafeRange: 0
+  dashDuration: 0.7
+  projectileSpeed: 0

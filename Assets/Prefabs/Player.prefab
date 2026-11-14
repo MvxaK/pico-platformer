@@ -197,14 +197,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9df9057250017d42a30cc00a3040c7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  speed: 5
-  jumpForce: 7
+  stats: {fileID: 11400000, guid: b1525b8f10e4fe94795f8028e4c18ec2, type: 2}
   coinsCollected: 0
-  cooldown: 0.3
   coinText: {fileID: 0}
   coinSound: {fileID: 8300000, guid: 2398d330ba54919439f11b0c04293185, type: 3}
-  shootSound: {fileID: 0}
-  jumpSound: {fileID: 0}
+  shootSound: {fileID: 8300000, guid: a05de14e81d253742b82542f062cb1a4, type: 3}
+  jumpSound: {fileID: 8300000, guid: 842f237f1ce351c48b700efe6fc96337, type: 3}
 --- !u!114 &5326637643107713009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,13 +342,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33e9de4cdec94b04597483b8c8602c5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+  stats: {fileID: 11400000, guid: b1525b8f10e4fe94795f8028e4c18ec2, type: 2}
   invincible: 0
   hearts:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   hp: 3
-  maxHp: 3
   hurtClip: {fileID: 8300000, guid: 4a8264a389ea4a649922dae060f2fbde, type: 3}
   healClip: {fileID: 8300000, guid: 96f7f25bee5476a45b9db22d06c1695e, type: 3}
 --- !u!114 &5865962956227844564

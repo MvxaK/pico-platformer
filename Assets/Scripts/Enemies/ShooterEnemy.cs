@@ -6,18 +6,13 @@ public class ShooterEnemy : MonoBehaviour
     public enum State { Idle, Aim, Cooldown }
     public State currentState = State.Idle;
 
-    [SerializeField] private float triggerRange = 8f;
-    [SerializeField] private float aimTime = 0.6f;
-    [SerializeField] private float cooldownTime = 1.5f;
+    [SerializeField] private EnemyStats stats;
     [SerializeField] private GameObject projectilePrefab;
-
-    [SerializeField] private float safeDistance = 3f;
-    [SerializeField] private float retreatSpeed = 2.5f;
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private AudioClip windUpSound;
     [SerializeField] private AudioClip attackSound;
-    private AudioSource audioSource;
 
+    private AudioSource audioSource;
     private Transform player;
     private SpriteRenderer sr;
 
@@ -38,12 +33,10 @@ public class ShooterEnemy : MonoBehaviour
             {
                 float distance = Vector2.Distance(transform.position, player.position);
 
-                if (distance < safeDistance)
+                if (distance < stats.attackOrSafeRange)
                     Retreat();
-                
-                else if (distance <= triggerRange)
+                else if (distance <= stats.visionRange)
                     StartCoroutine(ShootSequence());
-                
             }
         }
     }
@@ -56,22 +49,25 @@ public class ShooterEnemy : MonoBehaviour
         if (windUpSound != null) audioSource.PlayOneShot(windUpSound);
 
         Vector2 dirToPlayer = (player.position - transform.position).normalized;
-        transform.localScale = new Vector3(Mathf.Sign(dirToPlayer.x), 1, 1);
-        
         LookAtPlayer();
-        yield return new WaitForSeconds(aimTime);
+        
+        yield return new WaitForSeconds(stats.windUpTime);
 
         sr.color = Color.white;
         if (attackSound != null) audioSource.PlayOneShot(attackSound);
         if (projectilePrefab != null)
         {
             GameObject bullet = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
-            bullet.GetComponent<Rigidbody2D>().linearVelocity = dirToPlayer * 5f; 
+            bullet.GetComponent<Rigidbody2D>().linearVelocity = dirToPlayer * stats.projectileSpeed;
             bullet.transform.up = dirToPlayer;
+
+            ShooterEnemyBullet bulletScript = bullet.GetComponent<ShooterEnemyBullet>();
+            if (bulletScript != null)
+                bulletScript.SetDamage(stats.damage);
         }
 
         currentState = State.Cooldown;
-        yield return new WaitForSeconds(cooldownTime);
+        yield return new WaitForSeconds(stats.cooldownTime);
         
         currentState = State.Idle;
     }
@@ -89,11 +85,9 @@ public class ShooterEnemy : MonoBehaviour
 
         Vector2 groundCheckPos = new Vector2(transform.position.x + (dirX * 1f), transform.position.y);
         RaycastHit2D groundHit = Physics2D.Raycast(groundCheckPos, Vector2.down, 2f, groundMask);
-
         RaycastHit2D wallHit = Physics2D.Raycast(transform.position, new Vector2(dirX, 0), 1f, groundMask);
 
         if (groundHit.collider != null && wallHit.collider == null)
-            transform.Translate(new Vector3(dirX * retreatSpeed * Time.deltaTime, 0, 0));
-        
+            transform.Translate(new Vector3(dirX * stats.patrolOrRetreatSpeed * Time.deltaTime, 0, 0));
     }
 }

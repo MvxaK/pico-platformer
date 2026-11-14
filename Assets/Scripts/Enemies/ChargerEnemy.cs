@@ -6,16 +6,12 @@ public class ChargerEnemy : MonoBehaviour
     public enum State { Idle, WindUp, Dash, Stunned }
     public State currentState = State.Idle;
 
-    [SerializeField] private float triggerRange = 6f;
-    [SerializeField] private float windUpTime = 0.7f;
-    [SerializeField] private float dashSpeed = 12f;
-    [SerializeField] private float dashDuration = 0.5f;
-    [SerializeField] private float stunTime = 1f;
+    [SerializeField] private EnemyStats stats;
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private AudioClip windUpSound;
     [SerializeField] private AudioClip attackSound;
-    private AudioSource audioSource;
 
+    private AudioSource audioSource;
     private Transform player;
     private SpriteRenderer sr;
     private Rigidbody2D rb;
@@ -34,7 +30,7 @@ public class ChargerEnemy : MonoBehaviour
         {
             LookAtPlayer();
 
-            if (sr.isVisible && Vector2.Distance(transform.position, player.position) <= triggerRange)
+            if (sr.isVisible && Vector2.Distance(transform.position, player.position) <= stats.visionRange)
             {
                 if (Mathf.Abs(player.position.y - transform.position.y) < 1.5f)
                 {
@@ -53,20 +49,20 @@ public class ChargerEnemy : MonoBehaviour
 
         sr.color = new Color(1f, 0.5f, 0f);
         if (windUpSound != null) audioSource.PlayOneShot(windUpSound);
-        yield return new WaitForSeconds(windUpTime);
+        yield return new WaitForSeconds(stats.windUpTime);
 
         currentState = State.Dash;
         if (attackSound != null) audioSource.PlayOneShot(attackSound);
         sr.color = Color.red;
-        rb.linearVelocity = new Vector2(dirX * dashSpeed, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(dirX * stats.dashSpeed, rb.linearVelocity.y);
         
-        yield return new WaitForSeconds(dashDuration);
+        yield return new WaitForSeconds(stats.dashDuration);
 
         currentState = State.Stunned;
         rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         sr.color = Color.gray;
         
-        yield return new WaitForSeconds(stunTime);
+        yield return new WaitForSeconds(stats.cooldownTime);
         
         sr.color = Color.white;
         currentState = State.Idle;
@@ -75,8 +71,7 @@ public class ChargerEnemy : MonoBehaviour
     private void LookAtPlayer()
     {
         float dirX = player.position.x - transform.position.x;
-        float faceDirection = -Mathf.Sign(dirX);
-        transform.localScale = new Vector3(faceDirection, 1, 1);
+        transform.localScale = new Vector3(-Mathf.Sign(dirX), 1, 1);
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -84,10 +79,9 @@ public class ChargerEnemy : MonoBehaviour
         if (collision.gameObject.CompareTag("Player") && currentState == State.Dash)
         {
             Health playerHealth = collision.gameObject.GetComponent<Health>();
-            
             if (playerHealth != null)
             {
-                playerHealth.TakeDamage(1);
+                playerHealth.TakeDamage(stats.damage);
             }
         }
     }

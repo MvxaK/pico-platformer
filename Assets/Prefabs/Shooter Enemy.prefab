@@ -172,12 +172,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShooterEnemy
   currentState: 0
-  triggerRange: 8
-  aimTime: 0.5
-  cooldownTime: 1.5
+  stats: {fileID: 11400000, guid: 4ba0faae6a767c84793ba789c35bc676, type: 2}
   projectilePrefab: {fileID: 4120201447283757111, guid: 0aa932dafe437b2488dd037b6922bd45, type: 3}
-  safeDistance: 3
-  retreatSpeed: 2.5
   groundMask:
     serializedVersion: 2
     m_Bits: 8

@@ -1,8 +1,9 @@
 using UnityEngine;
 
-public class Projectile : Hazard
+public class BossProjectile : Hazard
 {
-    public float speed = 5f;
+    [HideInInspector] public float speed = 5f;
+    [HideInInspector] public int damage = 1;
     public float rotationSpeed = -360f;
     public Vector2 direction = Vector2.left;
 
@@ -19,7 +20,7 @@ public class Projectile : Hazard
 
     protected override void OnHitPlayer(Health player)
     {
-        player.TakeDamage(1);
+        player.TakeDamage(damage);
         Destroy(gameObject);
     }
 
@@ -29,6 +30,5 @@ public class Projectile : Hazard
 
         if (other.CompareTag("Ground"))
             Destroy(gameObject);
-        
     }
 }

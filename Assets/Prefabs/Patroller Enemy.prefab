@@ -172,19 +172,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatrollerEnemy
   currentState: 0
-  waypoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  patrolSpeed: 2
-  chaseSpeed: 4
-  visionRange: 6
-  visionAngle: 45
+  stats: {fileID: 11400000, guid: 9f886e814c2be2142bf3233e68658f38, type: 2}
+  waypointPositions: []
   obstacleMask:
     serializedVersion: 2
     m_Bits: 8
-  attackRange: 1.5
-  windUpTime: 0.5
-  attackCooldown: 1.5
   windUpSound: {fileID: 8300000, guid: 8ed8cfc06a9dff248851f893681759d0, type: 3}
   attackSound: {fileID: 8300000, guid: 47e355d2b38b33f4385bdd1839373495, type: 3}
 --- !u!82 &5221502531702802044

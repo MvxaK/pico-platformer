@@ -1,17 +1,13 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
-    public float speed = 5f;
-    public float jumpForce = 7f;
+    [SerializeField] private PlayerStats stats;
 
     bool grounded = false;
-
     public int coinsCollected = 0;
-    public float cooldown = 0.3f;
     float nextShot;
 
     public TextMeshProUGUI coinText;
@@ -46,8 +42,8 @@ public class Player : MonoBehaviour
     {
         if (grounded)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-            audioSource.PlayOneShot(jumpSound);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, stats.jumpForce);
+            if (jumpSound != null) audioSource.PlayOneShot(jumpSound);
             grounded = false;
         }
     }
@@ -55,10 +51,10 @@ public class Player : MonoBehaviour
     public void OnFire()
     {
         if (Time.time < nextShot) return;
-        nextShot = Time.time + cooldown;
+        nextShot = Time.time + stats.shootCooldown;
 
         GetComponent<Shooter>().Shoot();
-        audioSource.PlayOneShot(shootSound);
+        if (shootSound != null) audioSource.PlayOneShot(shootSound);
     }
 
     void Update()
@@ -76,7 +72,7 @@ public class Player : MonoBehaviour
 
     void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(moveInput.x * speed, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(moveInput.x * stats.moveSpeed, rb.linearVelocity.y);
     }
 
     public void OnCollisionEnter2D(Collision2D other)
@@ -89,7 +85,10 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag("Coin"))
         {
-            coinsCollected++;
+            CoinPickup coin = other.GetComponent<CoinPickup>();
+            int amount = coin != null ? coin.GetValue() : 1;
+
+            coinsCollected += amount;
             UpdateCoinUI();
 
             if (coinSound != null && audioSource != null)

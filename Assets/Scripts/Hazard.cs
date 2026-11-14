@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class Hazard : MonoBehaviour
 {
+    [SerializeField] protected ItemData itemData;
+
     protected virtual void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
             Health playerHealth = other.GetComponent<Health>();
             if (playerHealth != null)
-            {
                 OnHitPlayer(playerHealth);
-            }
         }
     }
 
@@ -20,14 +20,13 @@ public class Hazard : MonoBehaviour
         {
             Health playerHealth = collision.gameObject.GetComponent<Health>();
             if (playerHealth != null)
-            {
                 OnHitPlayer(playerHealth);
-            }
         }
     }
 
     protected virtual void OnHitPlayer(Health player)
     {
-        player.TakeDamage(1);
+        int dmg = itemData != null ? itemData.value : 1;
+        player.TakeDamage(dmg);
     }
 }

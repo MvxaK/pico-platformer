@@ -4,7 +4,8 @@ public class Heart : Hazard
 {
     protected override void OnHitPlayer(Health p)
     {
-        p.Heal(1);
+        int healAmount = itemData != null ? itemData.value : 1;
+        p.Heal(healAmount);
         Destroy(gameObject);
     }
 }
