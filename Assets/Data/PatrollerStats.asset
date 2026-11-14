@@ -17,7 +17,7 @@ MonoBehaviour:
   visionRange: 6
   windUpTime: 0.5
   cooldownTime: 1.5
-  patrolOrRetreatSpeed: 2
+  patrolOrRetreatSpeed: 4
   chaseSpeed: 6
   dashSpeed: 0
   visionAngle: 45

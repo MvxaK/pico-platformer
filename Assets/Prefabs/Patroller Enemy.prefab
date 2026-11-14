@@ -172,8 +172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatrollerEnemy
   currentState: 0
-  stats: {fileID: 11400000, guid: 9f886e814c2be2142bf3233e68658f38, type: 2}
-  waypointPositions: []
+  stats: {fileID: 11400000, guid: b77d03131f899d54b9d52a67522c0d67, type: 2}
   obstacleMask:
     serializedVersion: 2
     m_Bits: 8

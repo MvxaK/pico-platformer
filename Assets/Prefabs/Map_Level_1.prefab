@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8439554078498936204}
   - component: {fileID: 1223444033635251052}
   m_Layer: 0
-  m_Name: Spawn_Player
+  m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1996,7 +1996,7 @@ GameObject:
   - component: {fileID: 2426898727285553602}
   - component: {fileID: 5052733114817137539}
   m_Layer: 0
-  m_Name: Spawn_Enemy
+  m_Name: Patroller
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

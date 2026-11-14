@@ -9,6 +9,9 @@ public class PauseManager : MonoBehaviour
     {
         pausePanel.SetActive(paused);
         Time.timeScale = paused ? 0f : 1f;
+
+        if (paused && SaveSystem.Instance != null)
+        SaveSystem.Instance.SaveGame();
     }
 
     public void Resume()

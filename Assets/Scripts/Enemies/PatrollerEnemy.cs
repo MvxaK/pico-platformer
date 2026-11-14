@@ -7,11 +7,11 @@ public class PatrollerEnemy : MonoBehaviour
     public State currentState = State.Patrol;
 
     [SerializeField] private EnemyStats stats;
-    [SerializeField] private Vector2[] waypointPositions;
     [SerializeField] private LayerMask obstacleMask;
     [SerializeField] private AudioClip windUpSound;
     [SerializeField] private AudioClip attackSound;
 
+    private Vector2[] waypointPositions;
     private AudioSource audioSource;
     private int currentWaypointIndex = 0;
     private Transform player;
@@ -20,7 +20,9 @@ public class PatrollerEnemy : MonoBehaviour
 
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player").transform;
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj != null) player = playerObj.transform;
+
         sr = GetComponent<SpriteRenderer>();
         audioSource = GetComponent<AudioSource>();
 
@@ -45,7 +47,7 @@ public class PatrollerEnemy : MonoBehaviour
 
     void Update()
     {
-        if (isAttacking) return;
+        if (isAttacking || player == null) return;
 
         switch (currentState)
         {
@@ -65,6 +67,8 @@ public class PatrollerEnemy : MonoBehaviour
 
     private void PatrolLogic()
     {
+        if (waypointPositions == null || waypointPositions.Length == 0) return;
+
         Vector2 target = waypointPositions[currentWaypointIndex];
         MoveTowards(target, stats.patrolOrRetreatSpeed);
 
@@ -90,11 +94,16 @@ public class PatrollerEnemy : MonoBehaviour
 
     private void MoveTowards(Vector2 targetPos, float speed)
     {
-        Vector2 direction = (targetPos - (Vector2)transform.position).normalized;
-        transform.position = Vector2.MoveTowards(transform.position, new Vector2(targetPos.x, transform.position.y), speed * Time.deltaTime);
+        float diffX = targetPos.x - transform.position.x;
+        if (Mathf.Abs(diffX) < 0.01f) return;
+
+        transform.position = Vector2.MoveTowards(
+            transform.position, 
+            new Vector2(targetPos.x, transform.position.y), 
+            speed * Time.deltaTime
+        );
         
-        if (direction.x != 0)
-            transform.localScale = new Vector3(Mathf.Sign(direction.x), 1, 1);
+        transform.localScale = new Vector3(Mathf.Sign(diffX), 1, 1);
     }
 
     private bool CanSeePlayer()

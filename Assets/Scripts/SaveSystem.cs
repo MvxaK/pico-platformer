@@ -84,7 +84,7 @@ public class SaveSystem : MonoBehaviour
                 Data.bestScores[idx] = score;
         }
 
-        if (levelIndex >= Data.unlockedLevel && levelIndex < 3)
+        if (levelIndex >= Data.unlockedLevel)
         {
             Data.unlockedLevel = levelIndex + 1;
         }

@@ -8,18 +8,38 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private string gameSceneName = "GameScene";
     [SerializeField] private LevelData[] levels;
 
+    [SerializeField] private GameObject[] menuPanels;
+    [SerializeField] private GameObject defaultPanel;
+    [SerializeField] private GameObject confirmResetPanel;
+
     [SerializeField] private Button[] levelButtons;
     [SerializeField] private TextMeshProUGUI[] levelScoreTexts;
 
     [SerializeField] private Slider volumeSlider;
-    [SerializeField] private GameObject confirmResetPanel;
 
     void Start()
     {
         if (confirmResetPanel != null)
             confirmResetPanel.SetActive(false);
 
+        ShowPanel(defaultPanel);
+    }
+
+    public void ShowPanel(GameObject targetPanel)
+    {
+        foreach (GameObject panel in menuPanels)
+        {
+            if (panel != null)
+                panel.SetActive(panel == targetPanel);
+        }
+
         RefreshMenuUI();
+    }
+
+    public void SetPopupActive(GameObject popupPanel, bool isActive)
+    {
+        if (popupPanel != null)
+            popupPanel.SetActive(isActive);
     }
 
     public void RefreshMenuUI()
@@ -64,8 +84,7 @@ public class MainMenu : MonoBehaviour
 
     public void OpenResetConfirm()
     {
-        if (confirmResetPanel != null)
-            confirmResetPanel.SetActive(true);
+        SetPopupActive(confirmResetPanel, true);
     }
 
     public void ConfirmResetProgress()
@@ -73,16 +92,13 @@ public class MainMenu : MonoBehaviour
         if (SaveSystem.Instance != null)
             SaveSystem.Instance.ResetProgress();
 
-        if (confirmResetPanel != null)
-            confirmResetPanel.SetActive(false);
-
+        SetPopupActive(confirmResetPanel, false);
         RefreshMenuUI();
     }
 
     public void CancelResetProgress()
     {
-        if (confirmResetPanel != null)
-            confirmResetPanel.SetActive(false);
+        SetPopupActive(confirmResetPanel, false);
     }
 
     public void QuitGame()
