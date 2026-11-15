@@ -15,7 +15,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button[] levelButtons;
     [SerializeField] private TextMeshProUGUI[] levelScoreTexts;
 
-    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private Slider musicSlider;
+    [SerializeField] private Slider sfxSlider;
 
     void Start()
     {
@@ -61,10 +62,11 @@ public class MainMenu : MonoBehaviour
             }
         }
 
-        if (volumeSlider != null)
-        {
-            volumeSlider.SetValueWithoutNotify(SaveSystem.Instance.Data.musicVolume);
-        }
+        if (musicSlider != null)
+            musicSlider.SetValueWithoutNotify(SaveSystem.Instance.Data.musicVolume);
+
+        if (sfxSlider != null)
+            sfxSlider.SetValueWithoutNotify(SaveSystem.Instance.Data.sfxVolume);
     }
 
     public void PlayLevel(int levelArrayIndex)
@@ -76,10 +78,16 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    public void OnVolumeChanged(float value)
+    public void OnMusicVolumeChanged(float value)
     {
         if (SaveSystem.Instance != null)
             SaveSystem.Instance.SetMusicVolume(value);
+    }
+
+    public void OnSFXVolumeChanged(float value)
+    {
+        if (SaveSystem.Instance != null)
+            SaveSystem.Instance.SetSFXVolume(value);
     }
 
     public void OpenResetConfirm()

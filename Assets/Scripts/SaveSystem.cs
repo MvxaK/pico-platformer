@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Audio;
 
 [Serializable]
 public class GameSaveData
@@ -8,12 +9,15 @@ public class GameSaveData
     public int unlockedLevel = 1;
     public int[] bestScores = new int[11];
     public float musicVolume = 1f;
+    public float sfxVolume = 1f;
 }
 
 public class SaveSystem : MonoBehaviour
 {
     public static SaveSystem Instance { get; private set; }
     public GameSaveData Data { get; private set; }
+
+    [SerializeField] private AudioMixer mainMixer;
 
     private string saveFilePath;
 
@@ -34,8 +38,16 @@ public class SaveSystem : MonoBehaviour
 
     void Start()
     {
-        if (BackgroundMusic.Instance != null)
-            BackgroundMusic.Instance.ChangeVolume(Data.musicVolume);
+        ApplyAudioSettings();
+    }
+
+    public void ApplyAudioSettings()
+    {
+        if (mainMixer != null)
+        {
+            mainMixer.SetFloat("MusicVol", Mathf.Log10(Mathf.Clamp(Data.musicVolume, 0.0001f, 1f)) * 20f);
+            mainMixer.SetFloat("SFXVol", Mathf.Log10(Mathf.Clamp(Data.sfxVolume, 0.0001f, 1f)) * 20f);
+        }
     }
 
     public void SaveGame()
@@ -65,8 +77,8 @@ public class SaveSystem : MonoBehaviour
             GameSaveData loaded = JsonUtility.FromJson<GameSaveData>(json);
 
             Data = loaded != null ? loaded : new GameSaveData();
-            if (Data.bestScores == null || Data.bestScores.Length < 3)
-                Data.bestScores = new int[3];
+            if (Data.bestScores == null || Data.bestScores.Length < 4)
+                Data.bestScores = new int[4];
         }
         catch (Exception e)
         {
@@ -84,7 +96,7 @@ public class SaveSystem : MonoBehaviour
                 Data.bestScores[idx] = score;
         }
 
-        if (levelIndex >= Data.unlockedLevel)
+        if (levelIndex >= Data.unlockedLevel && levelIndex < 4)
         {
             Data.unlockedLevel = levelIndex + 1;
         }
@@ -95,18 +107,29 @@ public class SaveSystem : MonoBehaviour
     public void SetMusicVolume(float volume)
     {
         Data.musicVolume = volume;
-        if (BackgroundMusic.Instance != null)
-            BackgroundMusic.Instance.ChangeVolume(volume);
+        ApplyAudioSettings();
+        SaveGame();
+    }
 
+    public void SetSFXVolume(float volume)
+    {
+        Data.sfxVolume = volume;
+        ApplyAudioSettings();
         SaveGame();
     }
 
     public void ResetProgress()
     {
-        Data = new GameSaveData();
-        if (BackgroundMusic.Instance != null)
-            BackgroundMusic.Instance.ChangeVolume(Data.musicVolume);
+        float savedMusic = Data.musicVolume;
+        float savedSfx = Data.sfxVolume;
 
+        Data = new GameSaveData
+        {
+            musicVolume = savedMusic,
+            sfxVolume = savedSfx
+        };
+
+        ApplyAudioSettings();
         SaveGame();
     }
 
