@@ -43,7 +43,7 @@ public class Player : MonoBehaviour
         if (grounded)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, stats.jumpForce);
-            if (jumpSound != null) audioSource.PlayOneShot(jumpSound);
+            if (jumpSound != null) AudioHelper.PlayRandomPitch(audioSource, jumpSound);
             grounded = false;
         }
     }
@@ -54,7 +54,7 @@ public class Player : MonoBehaviour
         nextShot = Time.time + stats.shootCooldown;
 
         GetComponent<Shooter>().Shoot();
-        if (shootSound != null) audioSource.PlayOneShot(shootSound);
+        if (shootSound != null) AudioHelper.PlayRandomPitch(audioSource, shootSound);
     }
 
     void Update()
@@ -92,7 +92,7 @@ public class Player : MonoBehaviour
             UpdateCoinUI();
 
             if (coinSound != null && audioSource != null)
-                audioSource.PlayOneShot(coinSound);
+                AudioHelper.PlayRandomPitch(audioSource, coinSound);
             Destroy(other.gameObject);
         }
     }

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class PauseManager : MonoBehaviour
+public class PauseMenu : MonoBehaviour
 {
     public GameObject pausePanel;
 
@@ -10,8 +10,11 @@ public class PauseManager : MonoBehaviour
         pausePanel.SetActive(paused);
         Time.timeScale = paused ? 0f : 1f;
 
+        if (BackgroundMusic.Instance != null)
+            BackgroundMusic.Instance.SetPausedSnapshot(paused);
+
         if (paused && SaveSystem.Instance != null)
-        SaveSystem.Instance.SaveGame();
+            SaveSystem.Instance.SaveGame();
     }
 
     public void Resume()

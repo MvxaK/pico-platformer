@@ -4318,6 +4318,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b0661a718044bc4e89ed1a0dc581c65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMusic
+  musicGroup: {fileID: 4742881033411920683, guid: 8d47ca3d5b3dc4a4bb499169d2c72ebd, type: 2}
+  menuMusic: {fileID: 8300000, guid: d8fdc105e67e55f4e92ef865b793d930, type: 3}
+  levelMusic: {fileID: 8300000, guid: 94b50557a79fd8d4b998951db6e147c8, type: 3}
+  crossfadeDuration: 1.2
+  normalSnapshot: {fileID: 24500006, guid: 8d47ca3d5b3dc4a4bb499169d2c72ebd, type: 2}
+  pausedSnapshot: {fileID: 2420473141324075165, guid: 8d47ca3d5b3dc4a4bb499169d2c72ebd, type: 2}
 --- !u!82 &1324278220
 AudioSource:
   m_ObjectHideFlags: 0

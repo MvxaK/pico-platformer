@@ -39,6 +39,7 @@ AudioMixerController:
   m_MasterGroup: {fileID: 24300002}
   m_Snapshots:
   - {fileID: 24500006}
+  - {fileID: 2420473141324075165}
   m_StartSnapshot: {fileID: 24500006}
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
@@ -55,7 +56,7 @@ AudioMixerController:
     - f7700ffdc30c48643bdba5ba98815bc4
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: 24500006}
+  m_TargetSnapshot: {fileID: 2420473141324075165}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -97,10 +98,11 @@ AudioMixerSnapshotController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Snapshot
+  m_Name: Normal
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: ba9b4cbc2c0b481448aa536fd27172b2
-  m_FloatValues: {}
+  m_FloatValues:
+    5b28769b418e8cf42961db05b7ce8e47: 22000
   m_TransitionOverrides: {}
 --- !u!243 &667187522343636029
 AudioMixerGroupController:
@@ -121,6 +123,20 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!245 &2420473141324075165
+AudioMixerSnapshotController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Paused
+  m_AudioMixer: {fileID: 24100000}
+  m_SnapshotID: e13017c7d8286034c8d8b79164edfbbf
+  m_FloatValues:
+    464aacd44e9474a49a8e1cdf164ae6d2: 0
+    5b28769b418e8cf42961db05b7ce8e47: 10000
+    1e78926e4177d88499cb5521d90eadb3: 0
+  m_TransitionOverrides: {}
 --- !u!243 &4742881033411920683
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -136,7 +152,24 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: -8400775490964902824}
+  - {fileID: 4773925722640393895}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!244 &4773925722640393895
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 97124819926cd274ca1bdcd5fa04a5db
+  m_EffectName: Lowpass Simple
+  m_MixLevel: c525de10c1a867f458e530d02aa5a65c
+  m_Parameters:
+  - m_ParameterName: Cutoff freq
+    m_GUID: 5b28769b418e8cf42961db05b7ce8e47
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0

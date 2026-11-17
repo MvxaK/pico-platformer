@@ -14,13 +14,13 @@ public class Health : MonoBehaviour
 
     public AudioClip hurtClip;
     public AudioClip healClip;
-    private AudioSource src;
+    private AudioSource audioSource;
 
     void Start()
     {
         hp = stats.maxHealth;
         objRenderers = GetComponentsInChildren<Renderer>();
-        src = GetComponent<AudioSource>();
+        audioSource = GetComponent<AudioSource>();
         UpdateHealthUI();
     }
 
@@ -56,8 +56,8 @@ public class Health : MonoBehaviour
 
     public void Heal(int amount)
     {
-        if (healClip != null && src != null)
-            src.PlayOneShot(healClip);
+        if (healClip != null && audioSource != null)
+            AudioHelper.PlayRandomPitch(audioSource, healClip);
 
         if (hp >= stats.maxHealth) return;
 
@@ -76,8 +76,8 @@ public class Health : MonoBehaviour
         hp -= dmg;
         UpdateHealthUI();
 
-        if (hurtClip != null && src != null)
-            src.PlayOneShot(hurtClip);
+        if (hurtClip != null && audioSource != null)
+            AudioHelper.PlayRandomPitch(audioSource, hurtClip);
 
         if (hp <= 0)
             GameOver();
