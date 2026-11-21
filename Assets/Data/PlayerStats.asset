@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   moveSpeed: 5
   jumpForce: 7
-  shootCooldown: 0.3
+  shootCooldown: 0.7
   maxHealth: 3
   invincibilityFlashes: 10
   invincibilityStepDelay: 0.15

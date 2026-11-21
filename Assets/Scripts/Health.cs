@@ -11,7 +11,6 @@ public class Health : MonoBehaviour
     private Renderer[] objRenderers;
     public Image[] hearts;
     public int hp;
-
     public AudioClip hurtClip;
     public AudioClip healClip;
     private AudioSource audioSource;
@@ -80,13 +79,8 @@ public class Health : MonoBehaviour
             AudioHelper.PlayRandomPitch(audioSource, hurtClip);
 
         if (hp <= 0)
-            GameOver();
+            GameUIManager.Instance.ShowGameOver();
         else
             StartCoroutine(Invincibility());
-    }
-
-    public void GameOver()
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

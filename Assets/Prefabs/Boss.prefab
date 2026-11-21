@@ -220,8 +220,8 @@ MonoBehaviour:
   mouthOpenTime: 0.3
   floatSpeed: 2
   floatAmplitude: 0.4
-  hitSound: {fileID: 8300000, guid: 4a8264a389ea4a649922dae060f2fbde, type: 3}
-  shootSound: {fileID: 8300000, guid: a05de14e81d253742b82542f062cb1a4, type: 3}
+  hitSound: {fileID: 8300000, guid: 612453e19882fda4393b8867e49689be, type: 3}
+  shootSound: {fileID: 8300000, guid: 19f5076602b5e03418ba4563b6b0f2ff, type: 3}
   hpSlider: {fileID: 0}
 --- !u!82 &8367781596427539421
 AudioSource:

@@ -201,7 +201,7 @@ MonoBehaviour:
   coinsCollected: 0
   coinText: {fileID: 0}
   coinSound: {fileID: 8300000, guid: 2398d330ba54919439f11b0c04293185, type: 3}
-  shootSound: {fileID: 8300000, guid: a05de14e81d253742b82542f062cb1a4, type: 3}
+  shootSound: {fileID: 8300000, guid: 837c12b5e2433fb4cb3d633a7603b4ff, type: 3}
   jumpSound: {fileID: 8300000, guid: 842f237f1ce351c48b700efe6fc96337, type: 3}
 --- !u!114 &5326637643107713009
 MonoBehaviour:
@@ -349,7 +349,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   hp: 3
-  hurtClip: {fileID: 8300000, guid: 4a8264a389ea4a649922dae060f2fbde, type: 3}
+  hurtClip: {fileID: 8300000, guid: 612453e19882fda4393b8867e49689be, type: 3}
   healClip: {fileID: 8300000, guid: 96f7f25bee5476a45b9db22d06c1695e, type: 3}
 --- !u!114 &5865962956227844564
 MonoBehaviour:

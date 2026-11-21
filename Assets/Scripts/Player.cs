@@ -65,9 +65,6 @@ public class Player : MonoBehaviour
 
         if (isMoving)
             sr.flipX = moveInput.x > 0;
-
-        if (transform.position.y < -15f)
-            health.GameOver();
     }
 
     void FixedUpdate()

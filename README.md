@@ -36,3 +36,30 @@
 ## Authors
 
 * [**Kamalov Amir/MvxaK**](https://github.com/MvxaK) — Game Designer, Programmer
+
+## Assets & Credits
+
+### 1. Visual Assets (Sprites, Tilemaps & Fonts)
+
+| Asset | Author / Platform | License | Source |
+| :--- | :--- | :--- | :--- |
+| **Parallax Background Plains** | kiddolink (Itch.io) | Free License | [Link](https://kiddolink.itch.io/parallax-background-plains-pixel-art) |
+| **Retro Ornate Set (UI Sliders)** | z-spider (Itch.io) | Free License | [Link](https://z-spider.itch.io/ornate-retro-ui-free-sample) |
+| **Thaleah Pixel Font** | Tiny Worlds (Unity Asset Store) | Standard Unity Asset Store EULA | [Link](https://assetstore.unity.com/packages/2d/fonts/free-pixel-font-thaleah-140059) |
+| **Pixel Platformer (Tilemap)** | Kenney (Kenney.nl) | Creative Commons CC0 | [Link](https://kenney.nl/assets/pixel-platformer) |
+| **Mobile Controls** | Kenney (Kenney.nl) | Creative Commons CC0 | [Link](https://kenney.nl/assets/mobile-controls) |
+
+---
+
+### 2. Audio & Music
+
+| Asset | Author / Platform | License | Source |
+| :--- | :--- | :--- | :--- |
+| **Cute & Cool Platform Game Music** | RyujiKZM (Itch.io) | Free License | [Link](https://ryujikzm.itch.io/cute-cool-platform-game-music) |
+| **Hurt Sound** | Chisper | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/search/hurt/) |
+| **Jump Sound** | Bestuploadsever67aryan (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/search/jump/) |
+| **Coin Pickup** | freesound_gamestudio (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/search/coin%20drop/) |
+| **Win Sound** | Universfield (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/search/video%20game%20win%20sound/) |
+| **Lose Sound** | DrumMusicLooper5000 (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/search/video%20game%20lose%20sound/) |
+| **UI Sound** | Universfield | Pixabay Content License (Free) | [Link](https://pixabay.com/ru/sound-effects/search/button/?pagi=8) |
+| **HALFTONE SFX Pack LITE** | VOiD1Gaming (Itch.io) | Free License | [Link](https://void1gaming.itch.io/halftone-sound-effects-pack-lite/) |

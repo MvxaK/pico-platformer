@@ -71,6 +71,17 @@ public class LevelLoader : MonoBehaviour
         if (SaveSystem.Instance != null)
             SaveSystem.Instance.CompleteLevel(currentIdx, score);
 
+        if (GameUIManager.Instance != null)
+            GameUIManager.Instance.ShowVictory(score);
+        else
+            LoadNextLevelOrWin();
+    }
+
+    public void LoadNextLevelOrWin()
+    {
+        if (CurrentLevel == null) return;
+
+        int currentIdx = CurrentLevel.levelIndex;
         if (currentIdx < allLevels.Length)
         {
             SelectedLevel = allLevels[currentIdx];
