@@ -1,11 +1,11 @@
 # Pico Platformer
 
-2D platformer game for PC and Android, based on free assets
+2D platformer game for Android, based on free assets
 
 ## Requirements
 
 * **Unity version:** Unity 6.3 LTS
-* **Target platform:** PC / Android
+* **Target platform:** Android
 * **Additional packages:** Cinemachine, Input System
 
 ## Installation

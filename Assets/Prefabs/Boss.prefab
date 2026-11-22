@@ -221,7 +221,7 @@ MonoBehaviour:
   floatSpeed: 2
   floatAmplitude: 0.4
   hitSound: {fileID: 8300000, guid: 612453e19882fda4393b8867e49689be, type: 3}
-  shootSound: {fileID: 8300000, guid: 19f5076602b5e03418ba4563b6b0f2ff, type: 3}
+  shootSound: {fileID: 8300000, guid: 67750e791685ca24496d8a4b43534ea4, type: 3}
   hpSlider: {fileID: 0}
 --- !u!82 &8367781596427539421
 AudioSource:
