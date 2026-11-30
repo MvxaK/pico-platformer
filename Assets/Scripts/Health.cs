@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Health : MonoBehaviour
@@ -8,7 +7,6 @@ public class Health : MonoBehaviour
     [SerializeField] private PlayerStats stats;
 
     public bool invincible;
-    private Renderer[] objRenderers;
     public Image[] hearts;
     public int hp;
     public AudioClip hurtClip;
@@ -18,7 +16,6 @@ public class Health : MonoBehaviour
     void Start()
     {
         hp = stats.maxHealth;
-        objRenderers = GetComponentsInChildren<Renderer>();
         audioSource = GetComponent<AudioSource>();
         UpdateHealthUI();
     }
@@ -34,22 +31,8 @@ public class Health : MonoBehaviour
     IEnumerator Invincibility()
     {
         invincible = true;
-
-        for (int i = 0; i < stats.invincibilityFlashes; i++)
-        {
-            foreach (Renderer r in objRenderers)
-            {
-                if (r != null)
-                    r.enabled = !r.enabled;
-            }
-            yield return new WaitForSeconds(stats.invincibilityStepDelay);
-        }
-
-        foreach (Renderer r in objRenderers)
-        {
-            if (r != null)
-                r.enabled = true;
-        }
+        float invincibilityDuration = stats.invincibilityFlashes * stats.invincibilityStepDelay;
+        yield return new WaitForSeconds(invincibilityDuration);
         invincible = false;
     }
 
@@ -59,6 +42,9 @@ public class Health : MonoBehaviour
             AudioHelper.PlayRandomPitch(audioSource, healClip);
 
         if (hp >= stats.maxHealth) return;
+
+        if (JuiceManager.Instance != null)
+            JuiceManager.Instance.PlayPickupParticles(transform.position);
 
         hp += amount;
         if (hp > stats.maxHealth)
@@ -75,12 +61,37 @@ public class Health : MonoBehaviour
         hp -= dmg;
         UpdateHealthUI();
 
+        GetComponent<HitFlash>()?.TriggerFlash();
+
         if (hurtClip != null && audioSource != null)
             AudioHelper.PlayRandomPitch(audioSource, hurtClip);
 
         if (hp <= 0)
+        {
+            if (JuiceManager.Instance != null)
+            {
+                JuiceManager.Instance.PlayDeathParticles(transform.position);
+                JuiceManager.Instance.ShakeScreen(0.85f, 0.25f);
+            }
             GameUIManager.Instance.ShowGameOver();
+        }
         else
+        {
+            if (JuiceManager.Instance != null)
+            {
+                JuiceManager.Instance.PlayHitParticles(transform.position);
+
+                if (dmg >= 2)
+                {
+                    JuiceManager.Instance.ShakeScreen(0.85f, 0.25f);
+                    JuiceManager.Instance.DoHitStop(0.06f);
+                }
+                else
+                {
+                    JuiceManager.Instance.ShakeScreen(0.15f, 0.08f);
+                }
+            }
             StartCoroutine(Invincibility());
+        }
     }
 }

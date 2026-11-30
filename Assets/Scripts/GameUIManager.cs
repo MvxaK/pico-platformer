@@ -86,12 +86,18 @@ public class GameUIManager : MonoBehaviour
 
     public void OnRestartButton()
     {
+        if (JuiceManager.Instance != null)
+            JuiceManager.Instance.StopAllEffects();
+
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void OnMainMenuButton()
     {
+        if (JuiceManager.Instance != null)
+            JuiceManager.Instance.StopAllEffects();
+
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
     }

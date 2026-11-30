@@ -75,7 +75,11 @@ public class Player : MonoBehaviour
     public void OnCollisionEnter2D(Collision2D other)
     {
         if (other.gameObject.CompareTag("Ground") || other.gameObject.CompareTag("Hazard"))
+        {
             grounded = true;
+            if (JuiceManager.Instance != null)
+                JuiceManager.Instance.PlayLandingDust(transform.position);
+        }
     }
 
     public void OnTriggerEnter2D(Collider2D other)
@@ -85,6 +89,9 @@ public class Player : MonoBehaviour
             CoinPickup coin = other.GetComponent<CoinPickup>();
             int amount = coin != null ? coin.GetValue() : 1;
 
+            if (JuiceManager.Instance != null)
+                JuiceManager.Instance.PlayPickupParticles(other.transform.position);
+            
             coinsCollected += amount;
             UpdateCoinUI();
 

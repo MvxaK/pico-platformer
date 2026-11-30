@@ -35,8 +35,7 @@ public class Boss : MonoBehaviour
         {
             hpSlider.maxValue = currentHp;
             hpSlider.value = currentHp;
-
-        } 
+        }
     }
 
     void Update()
@@ -101,26 +100,31 @@ public class Boss : MonoBehaviour
         }
     }
 
-    IEnumerator FlashRoutine()
-    {
-        sr.color = Color.red;
-        yield return new WaitForSeconds(0.1f);
-        sr.color = Color.white;
-        yield return new WaitForSeconds(0.1f);
-        sr.color = Color.red;
-        yield return new WaitForSeconds(0.1f);
-        sr.color = Color.white;
-    }
-
     public void TakeDamage()
     {
         currentHp--;
-        if (hitSound != null) audioSource.PlayOneShot(hitSound);
+
+        GetComponent<HitFlash>()?.TriggerFlash();
+
+        if (hitSound != null)
+            AudioHelper.PlayRandomPitch(audioSource, hitSound);
+
+        if (JuiceManager.Instance != null)
+        {
+            JuiceManager.Instance.PlayHitParticles(transform.position);
+            JuiceManager.Instance.ShakeScreen(0.35f);
+        }
 
         UpdateUI();
 
         if (currentHp <= 0)
         {
+            if (JuiceManager.Instance != null)
+            {
+                JuiceManager.Instance.PlayDeathParticles(transform.position);
+                JuiceManager.Instance.DoHitStop(0.05f);
+            }
+
             if (hpSlider != null)
                 hpSlider.gameObject.SetActive(false);
 
@@ -129,10 +133,6 @@ public class Boss : MonoBehaviour
                 loader.CompleteCurrentLevel();
 
             Destroy(gameObject);
-        }
-        else
-        {
-            StartCoroutine(FlashRoutine());
         }
     }
 

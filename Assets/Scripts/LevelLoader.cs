@@ -68,6 +68,9 @@ public class LevelLoader : MonoBehaviour
         int currentIdx = CurrentLevel.levelIndex;
         int score = player != null ? player.coinsCollected : 0;
 
+        if (JuiceManager.Instance != null && playerTransform != null)
+            JuiceManager.Instance.PlayWinParticles(playerTransform.position + Vector3.up);
+
         if (SaveSystem.Instance != null)
             SaveSystem.Instance.CompleteLevel(currentIdx, score);
 

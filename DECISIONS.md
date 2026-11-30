@@ -17,3 +17,9 @@
 - **2026-11-17** Lowering `MusicVol` directly during pause conflicted with the player's saved slider volume in `SaveSystem`. Added a `Lowpass` effect and `Normal` / `Paused` `AudioMixerSnapshots` in `MainMixer` so pausing muffles background music via cutoff frequency without overwriting saved volume values.
 - **2026-11-21** AI suggested duplicating `PlayClickSound()` methods inside both `MainMenu` and `GameUIManager`. Extracted repeated SFX pitch randomization (`0.92–1.08`) and `PlayUIClick()` into a single `AudioHelper` component reused across all UI buttons and gameplay actions.
 - **2026-11-21** Separated level completion from scene transition by adding `GameUIManager` (`VictoryPanel` and `GameOverPanel`) so `win` and `lose` SFX play cleanly before the player chooses `Continue`, `Restart`, or `Main Menu`.
+
+## Assignment 13
+- **2026-11-28** Built a custom `SG_HitFlash` Shader Graph (`HitFlash.cs`) for white damage flashes and removed the old red tinting on `Boss` and renderer blinking on `Health` so all characters use one clean hit effect while keeping invincibility frames.
+- **2026-11-29** Found a bug where taking lethal heavy damage (`hp <= 0` from `2+` damage) caused `HitStopRoutine` to reset `Time.timeScale` back to `1` over the Game Over screen, letting the player keep moving. Fixed it by skipping `DoHitStop` on lethal hits and checking `Time.timeScale > 0f` before restoring time.
+- **2026-11-29** Added 5 short-burst particle effects (`hit`, `pickup`, `death`, `landingDust`, `win`) that fade out over lifetime and render above platforms without covering enemies or HUD buttons.
+- **2026-11-30** Added a URP `Global Volume` (`Bloom` without high-quality filtering, `Color Adjustments`, `Vignette`) for 30+ FPS on mobile, tuned weak vs strong screen shake durations, and cleared `CinemachineImpulseManager` on restart so camera shake never carries over after dying
