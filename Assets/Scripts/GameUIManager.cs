@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.Localization.Settings;
 
 public class GameUIManager : MonoBehaviour
 {
@@ -66,7 +67,10 @@ public class GameUIManager : MonoBehaviour
         if (victoryPanel != null) victoryPanel.SetActive(true);
 
         if (victoryScoreText != null)
-            victoryScoreText.text = $"Coins: {coinsCollected}";
+        {
+            string localizedCoins = LocalizationSettings.StringDatabase.GetLocalizedString("UI_Strings", "coins");
+            victoryScoreText.text = string.Format(localizedCoins, coinsCollected);
+        }
 
         if (BackgroundMusic.Instance != null)
             BackgroundMusic.Instance.SetPausedSnapshot(true);

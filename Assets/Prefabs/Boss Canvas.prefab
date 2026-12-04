@@ -494,8 +494,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: BOSS
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a069f59721adca547a35963c2a57299a, type: 2}
-  m_sharedMaterial: {fileID: 1763967705908020424, guid: a069f59721adca547a35963c2a57299a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 47cd7be6be826f448b19b0f53c0ca5e8, type: 2}
+  m_sharedMaterial: {fileID: 2512422625137275407, guid: 47cd7be6be826f448b19b0f53c0ca5e8, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

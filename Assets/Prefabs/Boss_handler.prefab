@@ -209,6 +209,7 @@ GameObject:
   - component: {fileID: 1318758624032971887}
   - component: {fileID: 7874330911822685944}
   - component: {fileID: 8140351513937832006}
+  - component: {fileID: 3953550172633225136}
   m_Layer: 5
   m_Name: Boss Text
   m_TagString: Untagged
@@ -265,8 +266,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: BOSS
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a069f59721adca547a35963c2a57299a, type: 2}
-  m_sharedMaterial: {fileID: 1763967705908020424, guid: a069f59721adca547a35963c2a57299a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 47cd7be6be826f448b19b0f53c0ca5e8, type: 2}
+  m_sharedMaterial: {fileID: 2512422625137275407, guid: 47cd7be6be826f448b19b0f53c0ca5e8, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -290,10 +291,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
+  m_fontSize: 27.2
   m_fontSizeBase: 40
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -335,6 +336,34 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3953550172633225136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5290812677732072779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:c5910b23b8ddea74fb4af47ad7ee4673
+    m_TableEntryReference:
+      m_KeyId: 484346925903872
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &5297991225952425992
 GameObject:
   m_ObjectHideFlags: 0

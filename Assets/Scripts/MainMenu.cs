@@ -1,11 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using TMPro;
 
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string gameSceneName = "GameScene";
+    [SerializeField] private string localizationTable = "UI_Strings";
     [SerializeField] private LevelData[] levels;
 
     [SerializeField] private GameObject[] menuPanels;
@@ -17,6 +20,21 @@ public class MainMenu : MonoBehaviour
 
     [SerializeField] private Slider musicSlider;
     [SerializeField] private Slider sfxSlider;
+
+    void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+    }
+
+    void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        RefreshMenuUI();
+    }
 
     void Start()
     {
@@ -48,6 +66,8 @@ public class MainMenu : MonoBehaviour
         if (SaveSystem.Instance == null) return;
 
         int unlocked = SaveSystem.Instance.Data.unlockedLevel;
+        string bestFormat = LocalizationSettings.StringDatabase.GetLocalizedString(localizationTable, "best");
+        string lockedText = LocalizationSettings.StringDatabase.GetLocalizedString(localizationTable, "lock");
 
         for (int i = 0; i < levelButtons.Length; i++)
         {
@@ -58,7 +78,7 @@ public class MainMenu : MonoBehaviour
 
             if (levelScoreTexts != null && i < levelScoreTexts.Length && levelScoreTexts[i] != null)
             {
-                levelScoreTexts[i].text = isUnlocked ? $"Best: {SaveSystem.Instance.Data.bestScores[i]}" : "Locked";
+                levelScoreTexts[i].text = isUnlocked ? string.Format(bestFormat, SaveSystem.Instance.Data.bestScores[i]) : lockedText;
             }
         }
 

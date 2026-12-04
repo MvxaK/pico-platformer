@@ -27,5 +27,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Level_4.unity
     guid: ce069721847fea84fabbb7182aac85ab
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: eec50d481972f0b499893ab55285b483, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: f5fc2ac75b466de4fa0c5f9d81f4b7cd, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: a9da33348689bda47a012bf65a8db224, type: 2}
   m_UseUCBPForAssetBundles: 0

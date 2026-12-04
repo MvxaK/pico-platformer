@@ -10,6 +10,7 @@ public class GameSaveData
     public int[] bestScores = new int[11];
     public float musicVolume = 1f;
     public float sfxVolume = 1f;
+    public int languageIndex = 0;
 }
 
 public class SaveSystem : MonoBehaviour
@@ -122,11 +123,13 @@ public class SaveSystem : MonoBehaviour
     {
         float savedMusic = Data.musicVolume;
         float savedSfx = Data.sfxVolume;
+        int savedLanguage = Data.languageIndex;
 
         Data = new GameSaveData
         {
             musicVolume = savedMusic,
-            sfxVolume = savedSfx
+            sfxVolume = savedSfx,
+            languageIndex = savedLanguage
         };
 
         ApplyAudioSettings();
@@ -137,5 +140,17 @@ public class SaveSystem : MonoBehaviour
     {
         if (pauseStatus)
             SaveGame();
+    }
+
+    public int GetLanguageIndex()
+    {
+        return Data != null ? Data.languageIndex : 0;
+    }
+
+    public void SetLanguageIndex(int index)
+    {
+        if (Data == null) return;
+        Data.languageIndex = index;
+        SaveGame();
     }
 }

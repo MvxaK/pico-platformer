@@ -17,6 +17,7 @@ public class HitFlash : MonoBehaviour
 
     public void TriggerFlash()
     {
+        if (!JuiceManager.Instance.juiceEnabled) return;
         if (spriteMat == null) return;
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(FlashCoroutine());

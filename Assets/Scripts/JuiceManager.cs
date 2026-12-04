@@ -15,12 +15,26 @@ public class JuiceManager : MonoBehaviour
     [SerializeField] private ParticleSystem landingDustParticles;
     [SerializeField] private ParticleSystem winParticles;
 
+    [SerializeField] private GameObject globalVolumeObject;
+    [SerializeField] public bool juiceEnabled = true;
+
     private Coroutine hitStopCoroutine;
 
     void Awake()
     {
         Instance = this;
         StopAllEffects();
+    }
+
+    void Update()
+    {
+        if (UnityEngine.InputSystem.Keyboard.current != null &&
+            UnityEngine.InputSystem.Keyboard.current.bKey.wasPressedThisFrame)
+        {
+            juiceEnabled = !juiceEnabled;
+            if (globalVolumeObject != null)
+                globalVolumeObject.SetActive(juiceEnabled);
+        }
     }
 
     public void StopAllEffects()
@@ -37,6 +51,7 @@ public class JuiceManager : MonoBehaviour
 
     private void SpawnBurst(ParticleSystem prefab, Vector3 position)
     {
+        if (!juiceEnabled) return;
         if (prefab == null) return;
         ParticleSystem ps = Instantiate(prefab, position, Quaternion.identity);
         ps.Play();
@@ -45,6 +60,7 @@ public class JuiceManager : MonoBehaviour
 
     public void ShakeScreen(float intensity = 0.4f, float duration = 0.15f)
     {
+        if (!juiceEnabled) return;
         if (impulseSource != null)
         {
             impulseSource.ImpulseDefinition.ImpulseDuration = duration;
@@ -73,6 +89,7 @@ public class JuiceManager : MonoBehaviour
 
     public void DoHitStop(float duration = 0.05f)
     {
+        if (!juiceEnabled) return;
         if (Time.timeScale == 0f) return;
 
         if (hitStopCoroutine != null)
