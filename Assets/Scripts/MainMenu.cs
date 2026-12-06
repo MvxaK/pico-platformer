@@ -16,6 +16,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject defaultPanel;
     [SerializeField] private GameObject confirmResetPanel;
     [SerializeField] private GameObject confirmUnlockPanel;
+    [SerializeField] private GameObject languagePopupPanel;
 
     [SerializeField] private TextMeshProUGUI totalCoinsText;
     [SerializeField] private Button confirmPurchaseButton;
@@ -36,6 +37,7 @@ public class MainMenu : MonoBehaviour
     {
         ClosePopup(confirmResetPanel);
         ClosePopup(confirmUnlockPanel);
+        ClosePopup(languagePopupPanel);
         ShowPanel(defaultPanel);
         AdsManager.Instance?.ShowMenuBanner();
     }

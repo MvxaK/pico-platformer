@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Store Page Draft</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f5f5; display: flex; justify-content: center; padding: 24px; margin: 0; }
+  .store-card { width: 400px; background: #fff; color: #111; border-radius: 20px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .header { display: flex; gap: 14px; align-items: center; }
+  .icon { width: 76px; height: 76px; border-radius: 16px; object-fit: cover; }
+  .title { font-size: 19px; font-weight: bold; margin: 0; }
+  .dev { color: #01875f; font-size: 13px; margin: 3px 0; }
+  .ads { color: #666; font-size: 11px; margin: 0; }
+  .meta { display: flex; gap: 28px; margin: 16px 0; }
+  .meta b { display: block; font-size: 14px; }
+  .meta span { color: #666; font-size: 11px; }
+  .install-btn { width: 100%; background: #01875f; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; margin-bottom: 16px; }
+  .feature { width: 100%; aspect-ratio: 1024/500; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 10px; }
+  .screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
+  .screens img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; border: 1px solid #e5e5e5; }
+  .about-title { font-weight: bold; font-size: 15px; margin: 0 0 6px; }
+  .short-desc { font-size: 13px; color: #444; line-height: 1.45; margin: 0 0 12px; }
+  .full-desc { font-size: 12px; color: #555; line-height: 1.5; white-space: pre-line; margin: 0 0 14px; }
+  .privacy { display: block; font-size: 12px; color: #1a73e8; text-decoration: none; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .store-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="store-card">
+    <div class="header">
+      <img src="icon.jpg" class="icon" alt="App Icon">
+      <div>
+        <p class="title">Pico Platformer</p>
+        <p class="dev">Cube Cold Studio</p>
+        <p class="ads">Contains ads</p>
+      </div>
+    </div>
+
+    <div class="meta">
+      <div><b>3+</b><span>IARC rating</span></div>
+      <div><b>kk · ru · en</b><span>languages</span></div>
+    </div>
+
+    <button class="install-btn">Install</button>
+
+    <img src="4.jpg" class="feature" alt="Feature Graphic">
+
+    <div class="screens">
+      <img src="1.jpg" alt="Screenshot 1">
+      <img src="2.jpg" alt="Screenshot 2">
+      <img src="3.jpg" alt="Screenshot 3">
+      <img src="5.jpg" alt="Screenshot 4">
+    </div>
+
+    <p class="about-title">About this game →</p>
+    <p class="short-desc">Jump, shoot, and defeat bosses in this fast-paced 2D pixel platformer</p>
+    <p class="full-desc">Dive into a crisp 2D pixel-art action platformer packed with tricky jumps, different enemies and bosses
+
+    • Action-Packed Levels: Navigate platforming challenges, avoid deadly hazards and collect coins across handcrafted stages.
+    • Smart Enemies &amp; Bosses: Face Patrollers, Shooters, Chargers and Bosses with telegraphed attacks.
+    • Unlockable Bonus Stages: Collect coins in levels or watch optional rewarded ads to unlock secret bonus levels 9 and 10.
+    • Multi-Language Support: Play in English, Russian or Kazakh with instant language switching.</p>
+
+    <a class="privacy" href="https://mvxak.github.io/pico-platformer/privacy.html">
+      Privacy policy · mvxak.github.io/pico-platformer/privacy.html
+    </a>
+  </div>
+</body>
+</html>

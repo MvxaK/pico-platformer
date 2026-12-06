@@ -4,6 +4,7 @@ using UnityEngine.Localization.Settings;
 
 public class LanguageSwitcher : MonoBehaviour
 {
+    [SerializeField] private GameObject languagePopup;
     private bool isChanging = false;
 
     IEnumerator Start()
@@ -11,16 +12,21 @@ public class LanguageSwitcher : MonoBehaviour
         yield return LocalizationSettings.InitializationOperation;
 
         if (SaveSystem.Instance != null)
-            SetLanguage(SaveSystem.Instance.GetLanguageIndex());
+            SetLanguage(SaveSystem.Instance.GetLanguageIndex(), closePopup: false);
     }
-
+    
     public void SetLanguage(int localeIndex)
     {
-        if (isChanging) return;
-        StartCoroutine(SetLocaleRoutine(localeIndex));
+        SetLanguage(localeIndex, closePopup: true);
     }
 
-    private IEnumerator SetLocaleRoutine(int localeIndex)
+    private void SetLanguage(int localeIndex, bool closePopup)
+    {
+        if (isChanging) return;
+        StartCoroutine(SetLocaleRoutine(localeIndex, closePopup));
+    }
+
+    private IEnumerator SetLocaleRoutine(int localeIndex, bool closePopup)
     {
         isChanging = true;
         yield return LocalizationSettings.InitializationOperation;
@@ -32,6 +38,9 @@ public class LanguageSwitcher : MonoBehaviour
             if (SaveSystem.Instance != null)
                 SaveSystem.Instance.SetLanguageIndex(localeIndex);
         }
+
+        if (closePopup && languagePopup != null)
+            languagePopup.SetActive(false);
 
         isChanging = false;
     }

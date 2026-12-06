@@ -6,7 +6,7 @@
 
 * **Unity version:** Unity 6.3 LTS
 * **Target platform:** Android
-* **Additional packages:** Cinemachine, Input System
+* **Additional packages:** Cinemachine, Input System, Google Ads
 
 ## Installation
 

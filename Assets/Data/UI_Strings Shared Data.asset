@@ -119,6 +119,10 @@ MonoBehaviour:
     m_Key: unlock
     m_Metadata:
       m_Items: []
+  - m_Id: 1148303479107584
+    m_Key: policy
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

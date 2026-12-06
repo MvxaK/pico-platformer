@@ -124,6 +124,10 @@ MonoBehaviour:
       \u0430\u0448\u0443 (20 \u043C\u043E\u043D\u0435\u0442\u0430)"
     m_Metadata:
       m_Items: []
+  - m_Id: 1148303479107584
+    m_Localized: "\u0441\u0430\u044F\u0441\u0430\u0442"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

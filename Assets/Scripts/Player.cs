@@ -104,6 +104,6 @@ public class Player : MonoBehaviour
     public void UpdateCoinUI()
     {
         if (coinText != null)
-            coinText.text = ": " + coinsCollected;
+            coinText.text = ":" + coinsCollected;
     }
 }

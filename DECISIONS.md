@@ -23,3 +23,9 @@
 - **2026-11-29** Found a bug where taking lethal heavy damage (`hp <= 0` from `2+` damage) caused `HitStopRoutine` to reset `Time.timeScale` back to `1` over the Game Over screen, letting the player keep moving. Fixed it by skipping `DoHitStop` on lethal hits and checking `Time.timeScale > 0f` before restoring time.
 - **2026-11-29** Added 5 short-burst particle effects (`hit`, `pickup`, `death`, `landingDust`, `win`) that fade out over lifetime and render above platforms without covering enemies or HUD buttons.
 - **2026-11-30** Added a URP `Global Volume` (`Bloom` without high-quality filtering, `Color Adjustments`, `Vignette`) for 30+ FPS on mobile, tuned weak vs strong screen shake durations, and cleared `CinemachineImpulseManager` on restart so camera shake never carries over after dying
+
+## Assignment 14-15
+- **2026-12-03** Added `Unity Localization` (`UI_Strings` table for English, Russian, and Kazakh) with a Cyrillic pixel font (`XYZKonpyuta ALT`), `Auto Size` + `No Wrap` on long labels, and a language popup in `MainMenu` saved via `SaveSystem`.
+- **2026-12-05** Added a persistent `totalCoins` wallet and `bonusLevelsUnlocked` flag in `SaveSystem` without breaking per-level `bestScores`, letting players unlock bonus levels 9 and 10 via gameplay coins or faster via Rewarded ads.
+- **2026-12-06** Integrated Google AdMob (`AdsManager.cs`) using official test IDs: banner only in menus, interstitials only between levels with a 3-minute cooldown, and `+2` coin rewards granted strictly inside the reward callback, plus a public Privacy Policy page on GitHub Pages.
+- **2026-12-06** Replaced bullet `Instantiate`/`Destroy` calls with `SimplePool` and `PooledObject` (`PoolManager`) to eliminate runtime `GC Alloc` spikes.

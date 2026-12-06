@@ -122,6 +122,10 @@ MonoBehaviour:
     m_Localized: unlock bonus levels (20 coins)
     m_Metadata:
       m_Items: []
+  - m_Id: 1148303479107584
+    m_Localized: policy
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
