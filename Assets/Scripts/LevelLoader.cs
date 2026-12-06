@@ -16,6 +16,9 @@ public class LevelLoader : MonoBehaviour
 
     void Start()
     {
+        if (AdsManager.Instance != null)
+            AdsManager.Instance.HideBanner();
+
         CurrentLevel = SelectedLevel != null ? SelectedLevel : fallbackLevel;
         LoadLevel(CurrentLevel);
     }

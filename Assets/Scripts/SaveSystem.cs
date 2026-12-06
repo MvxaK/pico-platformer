@@ -3,13 +3,15 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.Audio;
 
-[Serializable]
+[System.Serializable]
 public class GameSaveData
 {
     public int unlockedLevel = 1;
     public int[] bestScores = new int[11];
-    public float musicVolume = 1f;
-    public float sfxVolume = 1f;
+    public int totalCoins = 0;
+    public bool bonusLevelsUnlocked = false;
+    public float musicVolume = 0.5f;
+    public float sfxVolume = 0.5f;
     public int languageIndex = 0;
 }
 
@@ -102,6 +104,7 @@ public class SaveSystem : MonoBehaviour
             Data.unlockedLevel = levelIndex + 1;
         }
 
+        AddCoins(score);
         SaveGame();
     }
 
@@ -152,5 +155,22 @@ public class SaveSystem : MonoBehaviour
         if (Data == null) return;
         Data.languageIndex = index;
         SaveGame();
+    }
+
+    public void AddCoins(int amount)
+    {
+        Data.totalCoins += amount;
+        SaveGame();
+    }
+
+    public bool TryBuyBonusPack(int cost = 20)
+    {
+        if (Data.bonusLevelsUnlocked) return true;
+        if (Data.totalCoins < cost) return false;
+
+        Data.totalCoins -= cost;
+        Data.bonusLevelsUnlocked = true;
+        SaveGame();
+        return true;
     }
 }

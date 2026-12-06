@@ -89,7 +89,7 @@ public class Boss : MonoBehaviour
 
         foreach (Vector2 dir in dirs)
         {
-            GameObject p = Instantiate(projectilePrefab, shootPoint.position, Quaternion.identity);
+            GameObject p = PoolManager.Instance.bossProjectilePool.Spawn(shootPoint.position, Quaternion.identity);
             BossProjectile projScript = p.GetComponent<BossProjectile>();
             if (projScript != null)
             {

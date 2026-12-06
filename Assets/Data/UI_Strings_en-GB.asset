@@ -114,6 +114,14 @@ MonoBehaviour:
     m_Localized: boss
     m_Metadata:
       m_Items: []
+  - m_Id: 887366520107008
+    m_Localized: ad (+2 coins)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 898846476955648
+    m_Localized: unlock bonus levels (20 coins)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

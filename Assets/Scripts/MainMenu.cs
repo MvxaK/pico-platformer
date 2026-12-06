@@ -7,6 +7,7 @@ using TMPro;
 
 public class MainMenu : MonoBehaviour
 {
+    [SerializeField] private string privacyPolicyUrl = "https://mvxak.github.io/pico-platformer/privacy.html";
     [SerializeField] private string gameSceneName = "GameScene";
     [SerializeField] private string localizationTable = "UI_Strings";
     [SerializeField] private LevelData[] levels;
@@ -14,123 +15,133 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject[] menuPanels;
     [SerializeField] private GameObject defaultPanel;
     [SerializeField] private GameObject confirmResetPanel;
+    [SerializeField] private GameObject confirmUnlockPanel;
+
+    [SerializeField] private TextMeshProUGUI totalCoinsText;
+    [SerializeField] private Button confirmPurchaseButton;
+    [SerializeField] private int bonusLevelsCost = 20;
 
     [SerializeField] private Button[] levelButtons;
     [SerializeField] private TextMeshProUGUI[] levelScoreTexts;
-
     [SerializeField] private Slider musicSlider;
     [SerializeField] private Slider sfxSlider;
 
-    void OnEnable()
-    {
-        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
-    }
+    private SaveSystem Save => SaveSystem.Instance;
 
-    void OnDisable()
-    {
-        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
-    }
-
-    private void OnLocaleChanged(Locale locale)
-    {
-        RefreshMenuUI();
-    }
+    void OnEnable() => LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+    void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+    private void OnLocaleChanged(Locale locale) => RefreshMenuUI();
 
     void Start()
     {
-        if (confirmResetPanel != null)
-            confirmResetPanel.SetActive(false);
-
+        ClosePopup(confirmResetPanel);
+        ClosePopup(confirmUnlockPanel);
         ShowPanel(defaultPanel);
+        AdsManager.Instance?.ShowMenuBanner();
     }
 
     public void ShowPanel(GameObject targetPanel)
     {
         foreach (GameObject panel in menuPanels)
-        {
-            if (panel != null)
-                panel.SetActive(panel == targetPanel);
-        }
+            if (panel != null) panel.SetActive(panel == targetPanel);
 
         RefreshMenuUI();
     }
 
-    public void SetPopupActive(GameObject popupPanel, bool isActive)
+    public void OpenPopup(GameObject popup)
     {
-        if (popupPanel != null)
-            popupPanel.SetActive(isActive);
+        RefreshMenuUI();
+        if (popup != null) popup.SetActive(true);
+    }
+
+    public void ClosePopup(GameObject popup)
+    {
+        if (popup != null) popup.SetActive(false);
+    }
+
+    public void OnWatchRewardedAdButton()
+    {
+        AdsManager.Instance?.ShowRewardedForCoins(RefreshMenuUI);
     }
 
     public void RefreshMenuUI()
     {
-        if (SaveSystem.Instance == null) return;
+        if (Save == null) return;
 
-        int unlocked = SaveSystem.Instance.Data.unlockedLevel;
+        int unlocked = Save.Data.unlockedLevel;
+        int coins = Save.Data.totalCoins;
+        bool bonusUnlocked = Save.Data.bonusLevelsUnlocked;
+
+        if (totalCoinsText != null)
+            totalCoinsText.text = $": {coins}";
+
+        if (confirmPurchaseButton != null)
+            confirmPurchaseButton.interactable = (coins >= bonusLevelsCost);
+
         string bestFormat = LocalizationSettings.StringDatabase.GetLocalizedString(localizationTable, "best");
         string lockedText = LocalizationSettings.StringDatabase.GetLocalizedString(localizationTable, "lock");
 
         for (int i = 0; i < levelButtons.Length; i++)
         {
-            int levelNum = i + 1;
-            bool isUnlocked = levelNum <= unlocked;
+            bool isBonus = IsBonusLevel(i);
+            bool isUnlocked = isBonus ? bonusUnlocked : (i + 1 <= unlocked);
 
-            levelButtons[i].interactable = isUnlocked;
+            levelButtons[i].interactable = isUnlocked || isBonus;
 
             if (levelScoreTexts != null && i < levelScoreTexts.Length && levelScoreTexts[i] != null)
             {
-                levelScoreTexts[i].text = isUnlocked ? string.Format(bestFormat, SaveSystem.Instance.Data.bestScores[i]) : lockedText;
+                levelScoreTexts[i].text = isUnlocked
+                    ? string.Format(bestFormat, Save.Data.bestScores[i])
+                    : lockedText;
             }
         }
 
-        if (musicSlider != null)
-            musicSlider.SetValueWithoutNotify(SaveSystem.Instance.Data.musicVolume);
-
-        if (sfxSlider != null)
-            sfxSlider.SetValueWithoutNotify(SaveSystem.Instance.Data.sfxVolume);
+        if (musicSlider != null) musicSlider.SetValueWithoutNotify(Save.Data.musicVolume);
+        if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(Save.Data.sfxVolume);
     }
+
+    private bool IsBonusLevel(int index) => index == 8 || index == 9;
 
     public void PlayLevel(int levelArrayIndex)
     {
-        if (levelArrayIndex >= 0 && levelArrayIndex < levels.Length)
+        if (levelArrayIndex < 0 || levelArrayIndex >= levels.Length) return;
+
+        if (IsBonusLevel(levelArrayIndex) && Save != null && !Save.Data.bonusLevelsUnlocked)
         {
-            LevelLoader.SelectedLevel = levels[levelArrayIndex];
-            SceneManager.LoadScene(gameSceneName);
+            OpenPopup(confirmUnlockPanel);
+            return;
         }
+
+        LevelLoader.SelectedLevel = levels[levelArrayIndex];
+        SceneManager.LoadScene(gameSceneName);
     }
 
-    public void OnMusicVolumeChanged(float value)
+    public void ConfirmUnlockBonusLevels()
     {
-        if (SaveSystem.Instance != null)
-            SaveSystem.Instance.SetMusicVolume(value);
-    }
+        if (Save != null && !Save.Data.bonusLevelsUnlocked && Save.Data.totalCoins >= bonusLevelsCost)
+        {
+            Save.Data.totalCoins -= bonusLevelsCost;
+            Save.Data.bonusLevelsUnlocked = true;
+            Save.SaveGame();
+        }
 
-    public void OnSFXVolumeChanged(float value)
-    {
-        if (SaveSystem.Instance != null)
-            SaveSystem.Instance.SetSFXVolume(value);
-    }
-
-    public void OpenResetConfirm()
-    {
-        SetPopupActive(confirmResetPanel, true);
+        ClosePopup(confirmUnlockPanel);
+        RefreshMenuUI();
     }
 
     public void ConfirmResetProgress()
     {
-        if (SaveSystem.Instance != null)
-            SaveSystem.Instance.ResetProgress();
-
-        SetPopupActive(confirmResetPanel, false);
+        Save?.ResetProgress();
+        ClosePopup(confirmResetPanel);
         RefreshMenuUI();
     }
 
-    public void CancelResetProgress()
-    {
-        SetPopupActive(confirmResetPanel, false);
-    }
+    public void OnMusicVolumeChanged(float value) => Save?.SetMusicVolume(value);
+    public void OnSFXVolumeChanged(float value) => Save?.SetSFXVolume(value);
+    public void QuitGame() => Application.Quit();
 
-    public void QuitGame()
+    public void OpenPrivacyPolicy()
     {
-        Application.Quit();
+        Application.OpenURL(privacyPolicyUrl);
     }
 }

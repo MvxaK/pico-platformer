@@ -3,11 +3,17 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     public float direction = 1f;
+    private Rigidbody2D rb;
 
-    void Start()
+    void Awake()
     {
-        GetComponent<Rigidbody2D>().linearVelocity = new Vector2(direction * 12f, 0);
-        Destroy(gameObject, 3f);
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    void OnEnable()
+    {
+        if (rb != null)
+            rb.linearVelocity = new Vector2(direction * 12f, 0f);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -16,11 +22,11 @@ public class Bullet : MonoBehaviour
         if (boss != null)
         {
             boss.TakeDamage();
-            Destroy(gameObject);
+            GetComponent<PooledObject>().Release();
+            return;
         }
 
         if (other.CompareTag("Ground"))
-            Destroy(gameObject);
-        
+            GetComponent<PooledObject>().Release();
     }
 }

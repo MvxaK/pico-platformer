@@ -9,7 +9,7 @@ public class BossProjectile : Hazard
 
     void Start()
     {
-        Destroy(gameObject, 3f);
+        
     }
 
     void Update()
@@ -21,7 +21,7 @@ public class BossProjectile : Hazard
     protected override void OnHitPlayer(Health player)
     {
         player.TakeDamage(damage);
-        Destroy(gameObject);
+        GetComponent<PooledObject>().Release();
     }
 
     protected override void OnTriggerEnter2D(Collider2D other)
@@ -29,6 +29,6 @@ public class BossProjectile : Hazard
         base.OnTriggerEnter2D(other);
 
         if (other.CompareTag("Ground"))
-            Destroy(gameObject);
+            GetComponent<PooledObject>().Release();
     }
 }

@@ -10,7 +10,7 @@ public class ShooterEnemyBullet : MonoBehaviour
 
     void Start()
     {
-        Destroy(gameObject, 3f);
+        
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -21,10 +21,10 @@ public class ShooterEnemyBullet : MonoBehaviour
             if (playerHealth != null)
                 playerHealth.TakeDamage(damage);
             
-            Destroy(gameObject);
+            GetComponent<PooledObject>().Release();
         }
         
         if (other.CompareTag("Ground"))
-            Destroy(gameObject);
+            GetComponent<PooledObject>().Release();
     }
 }

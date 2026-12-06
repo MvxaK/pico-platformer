@@ -137,3 +137,10 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
 .vscode/
+Assets/Plugins/Android/*.aar
+Assets/Plugins/Android/*.jar
+/Assets/Plugins/Android/mainTemplate.gradle.DISABLED
+*.apk
+*.aab
+*.keystore
+*.jks

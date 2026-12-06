@@ -57,7 +57,7 @@ public class ShooterEnemy : MonoBehaviour
         if (attackSound != null) audioSource.PlayOneShot(attackSound);
         if (projectilePrefab != null)
         {
-            GameObject bullet = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+            GameObject bullet = PoolManager.Instance.enemyBulletPool.Spawn(transform.position, Quaternion.identity);
             bullet.GetComponent<Rigidbody2D>().linearVelocity = dirToPlayer * stats.projectileSpeed;
             bullet.transform.up = dirToPlayer;
 

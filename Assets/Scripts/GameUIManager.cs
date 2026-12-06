@@ -84,8 +84,20 @@ public class GameUIManager : MonoBehaviour
         Time.timeScale = 1f;
 
         LevelLoader loader = FindFirstObjectByType<LevelLoader>();
-        if (loader != null)
-            loader.LoadNextLevelOrWin();
+
+        if (AdsManager.Instance != null)
+        {
+            AdsManager.Instance.TryShowInterstitialBetweenLevels(() =>
+            {
+                if (loader != null)
+                    loader.LoadNextLevelOrWin();
+            });
+        }
+        else
+        {
+            if (loader != null)
+                loader.LoadNextLevelOrWin();
+        }
     }
 
     public void OnRestartButton()
