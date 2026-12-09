@@ -13,8 +13,12 @@ public class AdsManager : MonoBehaviour
     private BannerView bannerView;
     private InterstitialAd interstitialAd;
     private RewardedAd rewardedAd;
-
     private float lastInterstitialTime = -180f;
+    private volatile bool pendingReward;
+    private Action pendingRewardCallback;
+
+    private volatile bool pendingInterstitialClosed;
+    private Action pendingInterstitialCallback;
 
     void Awake()
     {
@@ -30,6 +34,30 @@ public class AdsManager : MonoBehaviour
             LoadInterstitial();
             LoadRewarded();
         });
+    }
+
+    void Update()
+    {
+        if (pendingReward)
+        {
+            pendingReward = false;
+            if (SaveSystem.Instance != null)
+                SaveSystem.Instance.AddCoins(2);
+
+            pendingRewardCallback?.Invoke();
+            pendingRewardCallback = null;
+            LoadRewarded();
+        }
+
+        if (pendingInterstitialClosed)
+        {
+            pendingInterstitialClosed = false;
+            lastInterstitialTime = Time.unscaledTime;
+            LoadInterstitial();
+
+            pendingInterstitialCallback?.Invoke();
+            pendingInterstitialCallback = null;
+        }
     }
 
     public void ShowMenuBanner()
@@ -58,11 +86,10 @@ public class AdsManager : MonoBehaviour
 
         if (cooldownPassed && interstitialAd != null && interstitialAd.CanShowAd())
         {
+            pendingInterstitialCallback = onClosed;
             interstitialAd.OnAdFullScreenContentClosed += () =>
             {
-                lastInterstitialTime = Time.unscaledTime;
-                LoadInterstitial();
-                onClosed?.Invoke();
+                pendingInterstitialClosed = true;
             };
             interstitialAd.Show();
         }
@@ -84,14 +111,11 @@ public class AdsManager : MonoBehaviour
     {
         if (rewardedAd != null && rewardedAd.CanShowAd())
         {
+            pendingRewardCallback = onRewardGranted;
             rewardedAd.Show((Reward reward) =>
             {
-                if (SaveSystem.Instance != null)
-                    SaveSystem.Instance.AddCoins(2);
-
-                onRewardGranted?.Invoke();
+                pendingReward = true;
             });
-            LoadRewarded();
         }
     }
 }

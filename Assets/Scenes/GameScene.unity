@@ -28010,6 +28010,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92658c0d77776a84aa0d0e80d81ddaa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimplePool
+  usePooling: 1
   prefab: {fileID: 4120201447283757111, guid: 0aa932dafe437b2488dd037b6922bd45, type: 3}
   initialSize: 15
   defaultLifeTime: 3
@@ -28057,6 +28058,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92658c0d77776a84aa0d0e80d81ddaa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimplePool
+  usePooling: 1
   prefab: {fileID: 4065861757858061597, guid: 6656967023d872b45b52e8b32ff2d1ca, type: 3}
   initialSize: 15
   defaultLifeTime: 3
@@ -28249,6 +28251,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92658c0d77776a84aa0d0e80d81ddaa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimplePool
+  usePooling: 1
   prefab: {fileID: 1883170186105890169, guid: 3c632385d6ed4784daa8e67d50b958d7, type: 3}
   initialSize: 15
   defaultLifeTime: 3
