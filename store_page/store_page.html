@@ -2,9 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Store Page Draft</title>
+<title>Store Page Draft — Pico Platformer</title>
 <style>
-  body { font-family: Arial, sans-serif; background: #f5f5f5; display: flex; justify-content: center; padding: 24px; margin: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f5f5; display: flex; flex-direction: column; align-items: center; padding: 24px; margin: 0; }
+  .lang-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+  .lang-btn { background: #fff; border: 1px solid #d1d5db; color: #111; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .lang-btn.active { background: #01875f; color: #fff; border-color: #01875f; }
+
   .store-card { width: 400px; background: #fff; color: #111; border-radius: 20px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
   .header { display: flex; gap: 14px; align-items: center; }
   .icon { width: 76px; height: 76px; border-radius: 16px; object-fit: cover; }
@@ -25,34 +29,47 @@
   .full-desc { font-size: 12px; color: #555; line-height: 1.5; white-space: pre-line; margin: 0 0 14px; }
   .privacy { display: block; font-size: 12px; color: #1a73e8; text-decoration: none; }
 
+  .all-langs-print { display: none; margin-top: 16px; border-top: 1px solid #e5e7eb; padding-top: 12px; }
+  .all-langs-print h4 { margin: 0 0 8px; font-size: 13px; color: #111; }
+  .lang-block { margin-bottom: 10px; font-size: 11.5px; color: #333; line-height: 1.4; }
+  .lang-block b { color: #01875f; }
+
   .lightbox { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); justify-content: center; align-items: center; z-index: 1000; cursor: zoom-out; padding: 24px; }
   .lightbox.open { display: flex; }
   .lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); }
 
   @media print {
     body { background: #fff; padding: 0; }
-    .store-card { box-shadow: none; }
-    .lightbox { display: none !important; }
+    .lang-bar, .lightbox { display: none !important; }
+    .store-card { box-shadow: none; width: 100%; max-width: 520px; }
+    .screens { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .all-langs-print { display: block; }
   }
 </style>
 </head>
 <body>
+  <div class="lang-bar">
+    <button class="lang-btn active" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="ru">RU</button>
+    <button class="lang-btn" data-lang="kz">KZ</button>
+  </div>
+
   <div class="store-card">
     <div class="header">
       <img src="icon.jpg" class="icon" alt="App Icon">
       <div>
         <p class="title">Pico Platformer</p>
         <p class="dev">Cube Cold Studio</p>
-        <p class="ads">Contains ads</p>
+        <p class="ads" id="adsText">Contains ads</p>
       </div>
     </div>
 
     <div class="meta">
-      <div><b>3+</b><span>IARC rating</span></div>
-      <div><b>kk · ru · en</b><span>languages</span></div>
+      <div><b>3+</b><span id="ratingLabel">IARC rating</span></div>
+      <div><b>kk · ru · en</b><span id="langLabel">languages</span></div>
     </div>
 
-    <button class="install-btn">Install</button>
+    <button class="install-btn" id="installBtn">Install</button>
 
     <img src="4.jpg" class="feature" alt="Feature Graphic">
 
@@ -63,13 +80,29 @@
       <img src="5.jpg" alt="Screenshot 4">
     </div>
 
-    <p class="about-title">About this game →</p>
-    <p class="short-desc">Jump, shoot, and defeat bosses in this fast-paced 2D pixel platformer</p>
-    <p class="full-desc">Dive into a 2D pixel-art action platformer packed with tricky jumps, different enemies and bosses</p>
+    <p class="about-title" id="aboutTitle">About this game →</p>
+    <p class="short-desc" id="shortDesc">Jump, shoot, and defeat bosses in this fast-paced 2D pixel platformer</p>
+    <p class="full-desc" id="fullDesc">Dive into a 2D pixel-art action platformer packed with tricky jumps, different enemies, and bosses. Collect coins across 8 main stages, unlock bonus levels, and play in English, Russian, or Kazakh.</p>
 
     <a class="privacy" href="https://mvxak.github.io/pico-platformer/privacy.html">
       Privacy policy · mvxak.github.io/pico-platformer/privacy.html
     </a>
+
+    <div class="all-langs-print">
+      <h4>Store Listing Localization (EN / RU / KZ)</h4>
+      <div class="lang-block">
+        <b>EN — Short:</b> Jump, shoot, and defeat bosses in this fast-paced 2D pixel platformer<br>
+        <b>Full:</b> Dive into a 2D pixel-art action platformer packed with tricky jumps, different enemies, and bosses. Collect coins across 8 main stages, unlock bonus levels, and play in English, Russian, or Kazakh.
+      </div>
+      <div class="lang-block">
+        <b>RU — Кратко:</b> Прыгай, стреляй и побеждай боссов в динамичном 2D пиксельном платформере<br>
+        <b>Полное:</b> Погрузись в 2D пиксельный экшен-платформер со сложными прыжками, разными типами врагов и боссами. Собирай монеты на 8 основных уровнях, открывай бонусные этапы и играй на русском, казахском или английском языке.
+      </div>
+      <div class="lang-block">
+        <b>KZ — Қысқаша:</b> Жылдам 2D пиксельді платформарда секіріп, оқ атып, босстарды жеңіңіз<br>
+        <b>Толық:</b> Күрделі секірулер, түрлі жаулар және босстар бар 2D пиксельді экшн-платформерге еніңіз. 8 негізгі деңгейде тиын жинап, бонустық деңгейлерді ашыңыз және қазақ, орыс немесе ағылшын тілдерінде ойнаңыз.
+      </div>
+    </div>
   </div>
 
   <div class="lightbox" id="lightbox">
@@ -77,6 +110,51 @@
   </div>
 
   <script>
+    const copy = {
+      en: {
+        ads: "Contains ads",
+        rating: "IARC rating",
+        lang: "languages",
+        install: "Install",
+        about: "About this game →",
+        short: "Jump, shoot, and defeat bosses in this fast-paced 2D pixel platformer",
+        full: "Dive into a 2D pixel-art action platformer packed with tricky jumps, different enemies, and bosses. Collect coins across 8 main stages, unlock bonus levels, and play in English, Russian, or Kazakh."
+      },
+      ru: {
+        ads: "Есть реклама",
+        rating: "Возрастной рейтинг",
+        lang: "языки",
+        install: "Установить",
+        about: "Об игре →",
+        short: "Прыгай, стреляй и побеждай боссов в динамичном 2D пиксельном платформере",
+        full: "Погрузись в 2D пиксельный экшен-платформер со сложными прыжками, разными типами врагов и боссами. Собирай монеты на 8 основных уровнях, открывай бонусные этапы и играй на русском, казахском или английском языке."
+      },
+      kz: {
+        ads: "Жарнама бар",
+        rating: "Жас шектеуі",
+        lang: "тілдер",
+        install: "Орнату",
+        about: "Ойын туралы →",
+        short: "Жылдам 2D пиксельді платформарда секіріп, оқ атып, босстарды жеңіңіз",
+        full: "Күрделі секірулер, түрлі жаулар және босстар бар 2D пиксельді экшн-платформерге еніңіз. 8 негізгі деңгейде тиын жинап, бонустық деңгейлерді ашыңыз және қазақ, орыс немесе ағылшын тілдерінде ойнаңыз."
+      }
+    };
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const t = copy[btn.dataset.lang];
+        document.getElementById('adsText').textContent = t.ads;
+        document.getElementById('ratingLabel').textContent = t.rating;
+        document.getElementById('langLabel').textContent = t.lang;
+        document.getElementById('installBtn').textContent = t.install;
+        document.getElementById('aboutTitle').textContent = t.about;
+        document.getElementById('shortDesc').textContent = t.short;
+        document.getElementById('fullDesc').textContent = t.full;
+      });
+    });
+
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
 
