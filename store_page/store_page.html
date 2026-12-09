@@ -29,21 +29,15 @@
   .full-desc { font-size: 12px; color: #555; line-height: 1.5; white-space: pre-line; margin: 0 0 14px; }
   .privacy { display: block; font-size: 12px; color: #1a73e8; text-decoration: none; }
 
-  .all-langs-print { display: none; margin-top: 16px; border-top: 1px solid #e5e7eb; padding-top: 12px; }
-  .all-langs-print h4 { margin: 0 0 8px; font-size: 13px; color: #111; }
-  .lang-block { margin-bottom: 10px; font-size: 11.5px; color: #333; line-height: 1.4; }
-  .lang-block b { color: #01875f; }
-
   .lightbox { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); justify-content: center; align-items: center; z-index: 1000; cursor: zoom-out; padding: 24px; }
   .lightbox.open { display: flex; }
   .lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); }
 
   @media print {
+    @page { margin: 12mm; }
     body { background: #fff; padding: 0; }
     .lang-bar, .lightbox { display: none !important; }
-    .store-card { box-shadow: none; width: 100%; max-width: 520px; }
-    .screens { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .all-langs-print { display: block; }
+    .store-card { box-shadow: none; width: 420px; margin: 0 auto; }
   }
 </style>
 </head>
@@ -87,22 +81,6 @@
     <a class="privacy" href="https://mvxak.github.io/pico-platformer/privacy.html">
       Privacy policy · mvxak.github.io/pico-platformer/privacy.html
     </a>
-
-    <div class="all-langs-print">
-      <h4>Store Listing Localization (EN / RU / KZ)</h4>
-      <div class="lang-block">
-        <b>EN — Short:</b> Jump, shoot, and defeat bosses in this fast-paced 2D pixel platformer<br>
-        <b>Full:</b> Dive into a 2D pixel-art action platformer packed with tricky jumps, different enemies, and bosses. Collect coins across 8 main stages, unlock bonus levels, and play in English, Russian, or Kazakh.
-      </div>
-      <div class="lang-block">
-        <b>RU — Кратко:</b> Прыгай, стреляй и побеждай боссов в динамичном 2D пиксельном платформере<br>
-        <b>Полное:</b> Погрузись в 2D пиксельный экшен-платформер со сложными прыжками, разными типами врагов и боссами. Собирай монеты на 8 основных уровнях, открывай бонусные этапы и играй на русском, казахском или английском языке.
-      </div>
-      <div class="lang-block">
-        <b>KZ — Қысқаша:</b> Жылдам 2D пиксельді платформарда секіріп, оқ атып, босстарды жеңіңіз<br>
-        <b>Толық:</b> Күрделі секірулер, түрлі жаулар және босстар бар 2D пиксельді экшн-платформерге еніңіз. 8 негізгі деңгейде тиын жинап, бонустық деңгейлерді ашыңыз және қазақ, орыс немесе ағылшын тілдерінде ойнаңыз.
-      </div>
-    </div>
   </div>
 
   <div class="lightbox" id="lightbox">
