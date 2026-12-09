@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 2631221218360658933}
   - component: {fileID: 5865962956227844564}
   - component: {fileID: 2121708697479535719}
+  - component: {fileID: 4386827037581261431}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -291,7 +292,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.496
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -378,3 +379,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   flashDuration: 0.12
+--- !u!81 &4386827037581261431
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7814716124852008386}
+  m_Enabled: 1

@@ -1,41 +1,45 @@
 using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
 
 public class Boss : MonoBehaviour
 {
     [SerializeField] private EnemyStats stats;
-    public GameObject projectilePrefab;
     public Transform shootPoint;
     public Sprite defaultSprite;
     public Sprite attackSprite;
     public float mouthOpenTime = 0.3f;
     public float floatSpeed = 2f;
     public float floatAmplitude = 0.5f;
-    public AudioClip hitSound;
     public AudioClip shootSound;
 
-    private int currentHp;
     private float attackTimer;
-    public Slider hpSlider;
     private SpriteRenderer sr;
     private Vector3 startPos;
     private AudioSource audioSource;
+    private EnemyHealth health;
 
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
         audioSource = GetComponent<AudioSource>();
+        health = GetComponent<EnemyHealth>();
 
-        currentHp = stats != null ? stats.maxHealth : 10;
+        if (health != null)
+            health.OnDied += HandleBossDied;
+
         attackTimer = stats != null ? stats.cooldownTime : 4f;
         startPos = transform.position;
+    }
 
-        if (hpSlider != null)
-        {
-            hpSlider.maxValue = currentHp;
-            hpSlider.value = currentHp;
-        }
+    void OnDestroy()
+    {
+        if (health != null)
+            health.OnDied -= HandleBossDied;
+    }
+
+    private void HandleBossDied()
+    {
+        FindFirstObjectByType<LevelLoader>()?.CompleteCurrentLevel();
     }
 
     void Update()
@@ -48,9 +52,7 @@ public class Boss : MonoBehaviour
             StartCoroutine(AttackRoutine());
 
             float baseCooldown = stats != null ? stats.cooldownTime : 4f;
-            int maxHp = stats != null ? stats.maxHealth : 10;
-
-            attackTimer = (currentHp < maxHp / 2) ? baseCooldown / 2f : baseCooldown;
+            attackTimer = (health != null && health.IsHalfHp) ? baseCooldown / 2f : baseCooldown;
         }
     }
 
@@ -98,47 +100,5 @@ public class Boss : MonoBehaviour
                 projScript.damage = projDamage;
             }
         }
-    }
-
-    public void TakeDamage()
-    {
-        currentHp--;
-
-        GetComponent<HitFlash>()?.TriggerFlash();
-
-        if (hitSound != null)
-            AudioHelper.PlayRandomPitch(audioSource, hitSound);
-
-        if (JuiceManager.Instance != null)
-        {
-            JuiceManager.Instance.PlayHitParticles(transform.position);
-            JuiceManager.Instance.ShakeScreen(0.35f);
-        }
-
-        UpdateUI();
-
-        if (currentHp <= 0)
-        {
-            if (JuiceManager.Instance != null)
-            {
-                JuiceManager.Instance.PlayDeathParticles(transform.position);
-                JuiceManager.Instance.DoHitStop(0.05f);
-            }
-
-            if (hpSlider != null)
-                hpSlider.gameObject.SetActive(false);
-
-            LevelLoader loader = FindFirstObjectByType<LevelLoader>();
-            if (loader != null)
-                loader.CompleteCurrentLevel();
-
-            Destroy(gameObject);
-        }
-    }
-
-    void UpdateUI()
-    {
-        if (hpSlider != null)
-            hpSlider.value = currentHp;
     }
 }

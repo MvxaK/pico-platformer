@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8380388351543862069}
   - component: {fileID: 7617500669887804895}
   - component: {fileID: -5632568584511239239}
+  - component: {fileID: 2648241960580470338}
   m_Layer: 0
   m_Name: Charger Enemy
   m_TagString: Enemy
@@ -260,7 +261,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.33333334
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -298,3 +299,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   flashDuration: 0.12
+--- !u!114 &2648241960580470338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5413423726132225981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 817d4bf68cfcb44408872ab303d2bc32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  stats: {fileID: 11400000, guid: 9f886e814c2be2142bf3233e68658f38, type: 2}
+  hitSound: {fileID: 8300000, guid: 612453e19882fda4393b8867e49689be, type: 3}
+  hpSlider: {fileID: 0}
+  isBoss: 0

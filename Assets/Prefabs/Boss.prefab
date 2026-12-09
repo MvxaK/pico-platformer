@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 7265674302925473731}
   - component: {fileID: 8367781596427539421}
   - component: {fileID: -8308830165956781521}
+  - component: {fileID: 7870456327619684307}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Enemy
@@ -214,16 +215,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
   stats: {fileID: 11400000, guid: e0dc5ea51ec92894c83a35c8e533a765, type: 2}
-  projectilePrefab: {fileID: 4065861757858061597, guid: 6656967023d872b45b52e8b32ff2d1ca, type: 3}
   shootPoint: {fileID: 5355955286239616472}
   defaultSprite: {fileID: 21300000, guid: a6644b4c07e3ffe438615b07fb6bc829, type: 3}
   attackSprite: {fileID: 21300000, guid: 72c240cc767af0d4986fd9c6275d8940, type: 3}
   mouthOpenTime: 0.3
   floatSpeed: 2
   floatAmplitude: 0.4
-  hitSound: {fileID: 8300000, guid: 612453e19882fda4393b8867e49689be, type: 3}
   shootSound: {fileID: 8300000, guid: 67750e791685ca24496d8a4b43534ea4, type: 3}
-  hpSlider: {fileID: 0}
 --- !u!82 &8367781596427539421
 AudioSource:
   m_ObjectHideFlags: 0
@@ -296,7 +294,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.33333334
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -334,3 +332,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   flashDuration: 0.12
+--- !u!114 &7870456327619684307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8923467635576345630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 817d4bf68cfcb44408872ab303d2bc32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  stats: {fileID: 11400000, guid: e0dc5ea51ec92894c83a35c8e533a765, type: 2}
+  hitSound: {fileID: 8300000, guid: 612453e19882fda4393b8867e49689be, type: 3}
+  hpSlider: {fileID: 0}
+  isBoss: 1

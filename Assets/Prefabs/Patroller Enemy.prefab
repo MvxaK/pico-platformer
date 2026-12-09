@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2912993468941789185}
   - component: {fileID: 5221502531702802044}
   - component: {fileID: -6367918375558790835}
+  - component: {fileID: 5052386524535979022}
   m_Layer: 0
   m_Name: Patroller Enemy
   m_TagString: Enemy
@@ -251,7 +252,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.33333334
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -289,3 +290,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   flashDuration: 0.12
+--- !u!114 &5052386524535979022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9220606007121856299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 817d4bf68cfcb44408872ab303d2bc32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  stats: {fileID: 11400000, guid: b77d03131f899d54b9d52a67522c0d67, type: 2}
+  hitSound: {fileID: 8300000, guid: 612453e19882fda4393b8867e49689be, type: 3}
+  hpSlider: {fileID: 0}
+  isBoss: 0

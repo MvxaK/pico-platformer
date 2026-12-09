@@ -18,13 +18,21 @@
   .feature { width: 100%; aspect-ratio: 1024/500; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 10px; }
   .screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
   .screens img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; border: 1px solid #e5e5e5; }
+  .store-card img { cursor: zoom-in; transition: transform 0.15s ease; }
+  .store-card img:hover { transform: scale(1.02); }
   .about-title { font-weight: bold; font-size: 15px; margin: 0 0 6px; }
   .short-desc { font-size: 13px; color: #444; line-height: 1.45; margin: 0 0 12px; }
   .full-desc { font-size: 12px; color: #555; line-height: 1.5; white-space: pre-line; margin: 0 0 14px; }
   .privacy { display: block; font-size: 12px; color: #1a73e8; text-decoration: none; }
+
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); justify-content: center; align-items: center; z-index: 1000; cursor: zoom-out; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); }
+
   @media print {
     body { background: #fff; padding: 0; }
     .store-card { box-shadow: none; }
+    .lightbox { display: none !important; }
   }
 </style>
 </head>
@@ -57,16 +65,32 @@
 
     <p class="about-title">About this game →</p>
     <p class="short-desc">Jump, shoot, and defeat bosses in this fast-paced 2D pixel platformer</p>
-    <p class="full-desc">Dive into a crisp 2D pixel-art action platformer packed with tricky jumps, different enemies and bosses
-
-    • Action-Packed Levels: Navigate platforming challenges, avoid deadly hazards and collect coins across handcrafted stages.
-    • Smart Enemies &amp; Bosses: Face Patrollers, Shooters, Chargers and Bosses with telegraphed attacks.
-    • Unlockable Bonus Stages: Collect coins in levels or watch optional rewarded ads to unlock secret bonus levels 9 and 10.
-    • Multi-Language Support: Play in English, Russian or Kazakh with instant language switching.</p>
+    <p class="full-desc">Dive into a 2D pixel-art action platformer packed with tricky jumps, different enemies and bosses</p>
 
     <a class="privacy" href="https://mvxak.github.io/pico-platformer/privacy.html">
       Privacy policy · mvxak.github.io/pico-platformer/privacy.html
     </a>
   </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="Preview">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    document.querySelectorAll('.store-card img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
 </body>
 </html>

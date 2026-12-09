@@ -56,10 +56,10 @@
 | Asset | Author / Platform | License | Source |
 | :--- | :--- | :--- | :--- |
 | **Cute & Cool Platform Game Music** | RyujiKZM (Itch.io) | Free License | [Link](https://ryujikzm.itch.io/cute-cool-platform-game-music) |
-| **Hurt Sound** | Chisper | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/search/hurt/) |
-| **Jump Sound** | Bestuploadsever67aryan (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/search/jump/) |
-| **Coin Pickup** | freesound_gamestudio (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/search/coin%20drop/) |
-| **Win Sound** | Universfield (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/search/video%20game%20win%20sound/) |
-| **Lose Sound** | DrumMusicLooper5000 (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/search/video%20game%20lose%20sound/) |
-| **UI Sound** | Universfield | Pixabay Content License (Free) | [Link](https://pixabay.com/ru/sound-effects/search/button/?pagi=8) |
+| **Hurt Sound** | Chisper | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/film-special-effects-8-bit-hurt-634753/) |
+| **Jump Sound** | Bestuploadsever67aryan (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/film-special-effects-jump-sound-531048/) |
+| **Coin Pickup** | freesound_gamestudio (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/film-special-effects-drop-coin-384921/) |
+| **Win Sound** | Universfield (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/film-special-effects-video-game-bonus-323603/) |
+| **Lose Sound** | DrumMusicLooper5000 (Pixabay) | Pixabay Content License (Free) | [Link](https://pixabay.com/sound-effects/film-special-effects-lose-sfx-365579/) |
+| **UI Sound** | Universfield | Pixabay Content License (Free) | [Link](https://pixabay.com/ru/sound-effects/%D0%BA%D0%B8%D0%BD%D0%BE-%D0%B8-%D1%81%D0%BF%D0%B5%D1%86%D1%8D%D1%84%D1%84%D0%B5%D0%BA%D1%82%D1%8B-click-button-140881/) |
 | **HALFTONE SFX Pack LITE** | VOiD1Gaming (Itch.io) | Free License | [Link](https://void1gaming.itch.io/halftone-sound-effects-pack-lite/) |

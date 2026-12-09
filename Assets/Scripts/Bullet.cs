@@ -18,10 +18,10 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        Boss boss = other.GetComponent<Boss>();
-        if (boss != null)
+        EnemyHealth enemy = other.GetComponent<EnemyHealth>();
+        if (enemy != null)
         {
-            boss.TakeDamage();
+            enemy.TakeDamage(1);
             GetComponent<PooledObject>().Release();
             return;
         }

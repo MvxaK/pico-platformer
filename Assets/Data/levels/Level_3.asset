@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ab3f9e170d704674094164adaf95b958, type: 3}
-  m_Name: Level_2_Data
+  m_Name: Level_3
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  levelIndex: 2
-  levelTitle: Level 2
-  levelMapPrefab: {fileID: 2878348574753209746, guid: 0329a5a5aea7b144fb06d983d3574c22, type: 3}
+  levelIndex: 3
+  levelTitle: Level 3
+  levelMapPrefab: {fileID: 6713624821020965199, guid: ce972fbf22b5060438102b06670a5b77, type: 3}
