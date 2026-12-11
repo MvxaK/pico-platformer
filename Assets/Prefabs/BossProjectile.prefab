@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5206875165729389384}
   m_Layer: 0
   m_Name: BossProjectile
-  m_TagString: Hazard
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -170,6 +170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   itemData: {fileID: 0}
+  damageEnemies: 1
   speed: 5
   damage: 1
   rotationSpeed: 360

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5094160186700453934}
   m_Layer: 0
-  m_Name: Platform_Holder
+  m_Name: Platform_holder Vertical 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -63,19 +63,31 @@ public class LevelLoader : MonoBehaviour
         }
     }
 
+private int GetCurrentArrayIndex()
+    {
+        if (allLevels == null || CurrentLevel == null) return -1;
+        for (int i = 0; i < allLevels.Length; i++)
+        {
+            if (allLevels[i] == CurrentLevel)
+                return i;
+        }
+        return -1;
+    }
+
     public void CompleteCurrentLevel()
     {
         if (CurrentLevel == null) return;
 
         Player player = playerTransform != null ? playerTransform.GetComponent<Player>() : null;
-        int currentIdx = CurrentLevel.levelIndex;
+        int arrayIdx = GetCurrentArrayIndex();
+        int levelNumber = arrayIdx >= 0 ? arrayIdx + 1 : CurrentLevel.levelIndex;
         int score = player != null ? player.coinsCollected : 0;
 
         if (JuiceManager.Instance != null && playerTransform != null)
             JuiceManager.Instance.PlayWinParticles(playerTransform.position + Vector3.up);
 
         if (SaveSystem.Instance != null)
-            SaveSystem.Instance.CompleteLevel(currentIdx, score);
+            SaveSystem.Instance.CompleteLevel(levelNumber, score);
 
         if (GameUIManager.Instance != null)
             GameUIManager.Instance.ShowVictory(score);
@@ -85,17 +97,21 @@ public class LevelLoader : MonoBehaviour
 
     public void LoadNextLevelOrWin()
     {
-        if (CurrentLevel == null) return;
+        int currentArrayIdx = GetCurrentArrayIndex();
+        if (currentArrayIdx < 0)
+            currentArrayIdx = Mathf.Max(0, CurrentLevel.levelIndex - 1);
 
-        int currentIdx = CurrentLevel.levelIndex;
-        if (currentIdx < allLevels.Length)
-        {
-            SelectedLevel = allLevels[currentIdx];
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        }
-        else
+        int nextArrayIdx = currentArrayIdx + 1;
+
+        bool isCampaignEndOrBonus = currentArrayIdx >= 7;
+
+        if (isCampaignEndOrBonus || nextArrayIdx >= allLevels.Length)
         {
             SceneManager.LoadScene(victorySceneName);
+            return;
         }
+
+        SelectedLevel = allLevels[nextArrayIdx];
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

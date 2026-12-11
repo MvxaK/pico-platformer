@@ -3,24 +3,34 @@ using UnityEngine;
 public class Hazard : MonoBehaviour
 {
     [SerializeField] protected ItemData itemData;
+    [SerializeField] protected bool damageEnemies = true;
+    [SerializeField] protected bool instantKillEnemies = true;
 
     protected virtual void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
-        {
-            Health playerHealth = other.GetComponent<Health>();
-            if (playerHealth != null)
-                OnHitPlayer(playerHealth);
-        }
+        TryDamageTarget(other.gameObject);
     }
 
     protected virtual void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        TryDamageTarget(collision.gameObject);
+    }
+
+    private void TryDamageTarget(GameObject target)
+    {
+        if (target.CompareTag("Player"))
         {
-            Health playerHealth = collision.gameObject.GetComponent<Health>();
+            Health playerHealth = target.GetComponentInParent<Health>();
             if (playerHealth != null)
                 OnHitPlayer(playerHealth);
+            return;
+        }
+
+        if (damageEnemies)
+        {
+            EnemyHealth enemyHealth = target.GetComponentInParent<EnemyHealth>();
+            if (enemyHealth != null)
+                OnHitEnemy(enemyHealth);
         }
     }
 
@@ -28,5 +38,11 @@ public class Hazard : MonoBehaviour
     {
         int dmg = itemData != null ? itemData.value : 1;
         player.TakeDamage(dmg);
+    }
+
+    protected virtual void OnHitEnemy(EnemyHealth enemy)
+    {
+        int dmg = instantKillEnemies ? 9999 : (itemData != null ? itemData.value : 1);
+        enemy.TakeDamage(dmg);
     }
 }

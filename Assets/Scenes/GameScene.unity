@@ -1336,6 +1336,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 31e827c935e1a5e459eafcb7baa27d00, type: 2}
   - {fileID: 11400000, guid: 8fd2c0be0443622449eeb39003a26be1, type: 2}
   - {fileID: 11400000, guid: cc20999be307b1444ba2a3235b6f64ca, type: 2}
+  - {fileID: 11400000, guid: 4c13da25f293a994d9cf0496f412c55f, type: 2}
+  - {fileID: 11400000, guid: 4d129e0eae791a143a4aa8decde9d6c0, type: 2}
+  - {fileID: 11400000, guid: cd4fc522e1d04cf4493fdc071e8c693e, type: 2}
+  - {fileID: 11400000, guid: 9dd5c98c0bbf1af44af19488086a1a66, type: 2}
+  - {fileID: 11400000, guid: 0f7909594012b874688fe66e654f3646, type: 2}
+  - {fileID: 11400000, guid: 5168bf04af0f6754bace88062de6eadb, type: 2}
   victorySceneName: Win
   playerTransform: {fileID: 1276860991}
   goalPrefab: {fileID: 2695352372356479960, guid: aa22674a63bf05d4596e133018e6c6f8, type: 3}

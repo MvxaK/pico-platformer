@@ -80,8 +80,8 @@ public class SaveSystem : MonoBehaviour
             GameSaveData loaded = JsonUtility.FromJson<GameSaveData>(json);
 
             Data = loaded != null ? loaded : new GameSaveData();
-            if (Data.bestScores == null || Data.bestScores.Length < 4)
-                Data.bestScores = new int[4];
+            if (Data.bestScores == null || Data.bestScores.Length < 11)
+                Data.bestScores = new int[11];
         }
         catch (Exception e)
         {
@@ -99,7 +99,7 @@ public class SaveSystem : MonoBehaviour
                 Data.bestScores[idx] = score;
         }
 
-        if (levelIndex >= Data.unlockedLevel && levelIndex < 4)
+        if (levelIndex >= Data.unlockedLevel && levelIndex < 8)
         {
             Data.unlockedLevel = levelIndex + 1;
         }

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab3f9e170d704674094164adaf95b958, type: 3}
   m_Name: Level_3
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  levelIndex: 3
+  levelIndex: 2
   levelTitle: Level 3
   levelMapPrefab: {fileID: 6713624821020965199, guid: ce972fbf22b5060438102b06670a5b77, type: 3}

@@ -18,16 +18,17 @@ public class BossProjectile : Hazard
         transform.Rotate(0, 0, rotationSpeed * Time.deltaTime);
     }
 
-    protected override void OnHitPlayer(Health player)
+     protected override void OnTriggerEnter2D(Collider2D other)
     {
-        player.TakeDamage(damage);
-        GetComponent<PooledObject>().Release();
-    }
-
-    protected override void OnTriggerEnter2D(Collider2D other)
-    {
-        base.OnTriggerEnter2D(other);
-
+        if (other.CompareTag("Player"))
+        {
+            Health playerHealth = other.GetComponent<Health>();
+            if (playerHealth != null)
+                playerHealth.TakeDamage(damage);
+            
+            GetComponent<PooledObject>().Release();
+        }
+        
         if (other.CompareTag("Ground"))
             GetComponent<PooledObject>().Release();
     }

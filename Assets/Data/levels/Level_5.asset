@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Level_5
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelIndex: 4
-  levelTitle: Level 4
+  levelTitle: Level 5
   levelMapPrefab: {fileID: 6713624821020965199, guid: 2397d72e766d38947bf9affeb03ff4cb, type: 3}

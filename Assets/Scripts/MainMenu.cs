@@ -120,13 +120,7 @@ public class MainMenu : MonoBehaviour
 
     public void ConfirmUnlockBonusLevels()
     {
-        if (Save != null && !Save.Data.bonusLevelsUnlocked && Save.Data.totalCoins >= bonusLevelsCost)
-        {
-            Save.Data.totalCoins -= bonusLevelsCost;
-            Save.Data.bonusLevelsUnlocked = true;
-            Save.SaveGame();
-        }
-
+        Save?.TryBuyBonusPack(bonusLevelsCost);
         ClosePopup(confirmUnlockPanel);
         RefreshMenuUI();
     }
