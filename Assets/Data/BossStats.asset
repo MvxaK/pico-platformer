@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a26776037c2d46c4185b71ee3bb4a51a, type: 3}
   m_Name: BossStats
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
-  maxHealth: 10
+  maxHealth: 20
   damage: 1
-  visionRange: 6
+  visionRange: 15
   windUpTime: 0.5
-  cooldownTime: 2
-  patrolOrRetreatSpeed: 0
+  cooldownTime: 2.8
+  patrolOrRetreatSpeed: 3
   chaseSpeed: 0
   dashSpeed: 0
   visionAngle: 45
-  attackOrSafeRange: 0
+  attackOrSafeRange: 12
   dashDuration: 0
   projectileSpeed: 5

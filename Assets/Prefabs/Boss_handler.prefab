@@ -699,6 +699,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8883818581994631408}
     - target: {fileID: 7870456327619684307, guid: 35c0a40bb3ecd004b9a1da1f4887a587, type: 3}
+      propertyPath: isBoss
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7870456327619684307, guid: 35c0a40bb3ecd004b9a1da1f4887a587, type: 3}
       propertyPath: hpSlider
       value: 
       objectReference: {fileID: 8883818581994631408}

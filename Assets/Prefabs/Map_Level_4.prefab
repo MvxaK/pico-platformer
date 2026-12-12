@@ -2077,6 +2077,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
   itemData: {fileID: 0}
+  damageEnemies: 1
+  instantKillEnemies: 1
 --- !u!1 &5001773462969914897
 GameObject:
   m_ObjectHideFlags: 0
@@ -3273,7 +3275,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8226825699967587319, guid: f6e8dcbd29725a44bb39c83cb726022e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.63
+      value: 0.54
       objectReference: {fileID: 0}
     - target: {fileID: 8226825699967587319, guid: f6e8dcbd29725a44bb39c83cb726022e, type: 3}
       propertyPath: m_LocalPosition.z

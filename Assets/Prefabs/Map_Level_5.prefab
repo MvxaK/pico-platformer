@@ -2045,6 +2045,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
   itemData: {fileID: 0}
+  damageEnemies: 1
+  instantKillEnemies: 1
 --- !u!1 &5001773462969914897
 GameObject:
   m_ObjectHideFlags: 0
@@ -2401,8 +2403,8 @@ Tilemap:
   - first: {x: 32, y: 9, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 6
-      m_TileSpriteIndex: 6
+      m_TileIndex: 5
+      m_TileSpriteIndex: 5
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -2420,9 +2422,9 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 9c5eee8e9fb18e84d86ef4cff3445db5, type: 2}
   - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: 4f51da2355e82a24ba548349a9aed268, type: 2}
-  - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 0d360b3f536fcb74a909d38671ad958a, type: 2}
   - m_RefCount: 2
+    m_Data: {fileID: 11400000, guid: 0d360b3f536fcb74a909d38671ad958a, type: 2}
+  - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: e211a588732c5e949a698f4305684088, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 3
@@ -2435,9 +2437,9 @@ Tilemap:
     m_Data: {fileID: 21300000, guid: 4b4a00416b7bb3342ab30b56ef51acd8, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: 21300000, guid: fb3d0ec8de64b8d48ad1f45b7eeaa22b, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 21300000, guid: 1916e40b0c0c7d942ab070eee11b3671, type: 3}
   - m_RefCount: 2
+    m_Data: {fileID: 21300000, guid: 1916e40b0c0c7d942ab070eee11b3671, type: 3}
+  - m_RefCount: 1
     m_Data: {fileID: 21300000, guid: 55b53bfa712c29b48b3492f237d82f0b, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 17
@@ -3192,7 +3194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8226825699967587319, guid: f6e8dcbd29725a44bb39c83cb726022e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.63
+      value: 0.51
       objectReference: {fileID: 0}
     - target: {fileID: 8226825699967587319, guid: f6e8dcbd29725a44bb39c83cb726022e, type: 3}
       propertyPath: m_LocalPosition.z
