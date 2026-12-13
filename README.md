@@ -1,6 +1,6 @@
 # Pico Platformer
 
-2D platformer game for Android, based on free assets
+2D action-platformer for Android inspired by classic retro platformers (such as Super Mario Bros.), where the player traverses floating plains, dodges traps, defeats patrolling and ranged enemies, collects coins, and fights a boss on the final stage.
 
 ## Requirements
 

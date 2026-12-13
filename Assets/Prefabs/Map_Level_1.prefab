@@ -3885,6 +3885,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
   itemData: {fileID: 0}
+  damageEnemies: 1
+  instantKillEnemies: 1
 --- !u!1 &4956010617802404630
 GameObject:
   m_ObjectHideFlags: 0
@@ -3991,6 +3993,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Heart
   itemData: {fileID: 0}
+  damageEnemies: 1
+  instantKillEnemies: 1
 --- !u!58 &612044605948309203
 CircleCollider2D:
   m_ObjectHideFlags: 0

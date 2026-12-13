@@ -7,7 +7,7 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private EnemyStats stats;
     [SerializeField] private AudioClip hitSound;
     [SerializeField] private Slider hpSlider;
-    [SerializeField] private bool isBoss = false;
+    [SerializeField] public bool isBoss = false;
 
     private int currentHp;
     private AudioSource audioSource;

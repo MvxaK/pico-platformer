@@ -29,3 +29,8 @@
 - **2026-12-05** Added a persistent `totalCoins` wallet and `bonusLevelsUnlocked` flag in `SaveSystem` without breaking per-level `bestScores`, letting players unlock bonus levels 9 and 10 via gameplay coins or faster via Rewarded ads.
 - **2026-12-06** Integrated Google AdMob (`AdsManager.cs`) using official test IDs: banner only in menus, interstitials only between levels with a 3-minute cooldown, and `+2` coin rewards granted strictly inside the reward callback, plus a public Privacy Policy page on GitHub Pages.
 - **2026-12-06** Replaced bullet `Instantiate`/`Destroy` calls with `SimplePool` and `PooledObject` (`PoolManager`) to eliminate runtime `GC Alloc` spikes.
+
+## Final updates
+- **2026-12-09** Caught an Android `UnityException: get_isActiveAndEnabled can only be called from the main thread` crash after watching a Rewarded ad because the initial `AdsManager` invoked UI refresh callbacks directly from AdMob's background thread; fixed it by deferring `pendingReward` and `pendingInterstitialClosed` flags into `Update()`.
+- **2026-12-10** Noticed level progression skipped levels and triggered the `Win` scene early due to mixing 1-based `levelIndex` with 0-based array indices and auto-unlocking past level 8; resolved levels by matching `CurrentLevel` in `allLevels`, capped auto-unlock at level 8, and routed level 8 and bonus stages directly to `Win`.
+- **2026-12-11** Found that the `Boss` shot from off-screen at level start, stood still when `patrolOrRetreatSpeed` was `0`, and allowed camping behind arena ledges; added a `visionRange` check, fallback movement speed, and wall-piercing (`ignoreGround`) burst projectiles tinted red-orange.

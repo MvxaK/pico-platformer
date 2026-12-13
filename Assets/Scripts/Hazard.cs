@@ -42,6 +42,8 @@ public class Hazard : MonoBehaviour
 
     protected virtual void OnHitEnemy(EnemyHealth enemy)
     {
+        if (enemy.isBoss) return;
+
         int dmg = instantKillEnemies ? 9999 : (itemData != null ? itemData.value : 1);
         enemy.TakeDamage(dmg);
     }
